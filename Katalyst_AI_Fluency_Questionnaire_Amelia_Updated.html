@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<!-- saved from url=(0079)file:///C:/Users/Jonathan/Downloads/Katalyst_AI_Fluency_Questionnaire_v6.1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katalyst AI Fluency Questionnaire · Katalyst Transform</title>
+<style>
+  :root {
+    --navy: #0d1b35;
+    --navy-mid: #152748;
+    --navy-light: #1e3a6e;
+    --teal: #00c9b1;
+    --teal-light: #00e6cc;
+    --teal-muted: rgba(0,201,177,0.12);
+    --teal-border: rgba(0,201,177,0.3);
+    --white: #ffffff;
+    --off-white: #f4f7fb;
+    --grey-light: #e8edf5;
+    --grey-mid: #8a9bb5;
+    --grey-dark: #4a5568;
+    --accent: #f7941d;
+    --accent-light: rgba(247,148,29,0.12);
+    --red: #e53e3e;
+    --green: #38a169;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--off-white);
+    color: var(--navy);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--navy);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .header-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--teal), #0099e6);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: -1px;
+    flex-shrink: 0;
+  }
+  .brand-text { line-height: 1.2; }
+  .brand-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.3px;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .header-badge {
+    background: var(--teal-muted);
+    border: 1px solid var(--teal-border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  /* ── Progress Bar ── */
+  .progress-wrapper {
+    background: var(--navy-mid);
+    padding: 10px 0;
+  }
+  .progress-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 11px;
+    color: var(--grey-mid);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(145deg, var(--navy) 0%, var(--navy-light) 60%, #1a4080 100%);
+    padding: 52px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,201,177,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(0,153,230,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--teal-muted);
+    border: 1px solid var(--teal-border);
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 span { color: var(--teal); }
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.72);
+    max-width: 560px;
+    margin: 0 auto 28px;
+    line-height: 1.65;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+  }
+  .hero-meta-item .dot {
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+  }
+
+  /* ── Main Content ── */
+  .main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--grey-light);
+    box-shadow: 0 2px 12px rgba(13,27,53,0.06);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .card-header {
+    background: var(--navy);
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-number {
+    width: 32px; height: 32px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .card-header-text {}
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.2px;
+  }
+  .card-subtitle {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+  }
+  .card-body { padding: 28px; }
+
+  /* ── Question ── */
+  .question-block {
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--grey-light);
+  }
+  .question-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .question-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .question-label .q-num {
+    color: var(--teal);
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .question-hint {
+    font-size: 13px;
+    color: var(--grey-mid);
+    margin-bottom: 14px;
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* ── Likert Scale ── */
+  .likert-container { width: 100%; }
+  .likert-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .likert-label-text {
+    font-size: 11px;
+    color: var(--grey-mid);
+    font-weight: 600;
+    text-align: center;
+    max-width: 90px;
+    line-height: 1.3;
+  }
+  .likert-label-text:last-child { text-align: right; }
+  .likert-label-text:first-child { text-align: left; }
+  .likert-options {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .likert-option { flex: 1; }
+  .likert-option input[type="radio"] { display: none; }
+  .likert-option label {
+    display: block;
+    text-align: center;
+    padding: 10px 4px;
+    border: 2px solid var(--grey-light);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--grey-dark);
+    background: var(--off-white);
+    user-select: none;
+  }
+  .likert-option input:checked + label {
+    border-color: var(--teal);
+    background: var(--teal-muted);
+    color: var(--navy);
+  }
+  .likert-option label:hover {
+    border-color: var(--teal);
+    background: var(--teal-muted);
+  }
+
+  /* ── Select Role ── */
+  .role-select-wrapper { position: relative; }
+  .role-select-wrapper::after {
+    content: '▾';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--teal);
+    pointer-events: none;
+    font-size: 14px;
+  }
+  select {
+    width: 100%;
+    padding: 12px 44px 12px 16px;
+    border: 2px solid var(--grey-light);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--navy);
+    background: var(--off-white);
+    font-family: inherit;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    font-weight: 500;
+  }
+  select:focus { outline: none; border-color: var(--teal); }
+
+  /* ── Text Input / Textarea ── */
+  input[type="text"], input[type="email"], textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--grey-light);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--navy);
+    background: var(--off-white);
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    background: var(--white);
+  }
+  textarea { min-height: 90px; line-height: 1.6; }
+
+  .input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 560px) { .input-row { grid-template-columns: 1fr; } }
+
+  .field-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .field-required { color: var(--teal); margin-left: 2px; }
+
+  /* ── Insight callout ── */
+  .insight-box {
+    background: var(--teal-muted);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--navy);
+    line-height: 1.55;
+    display: none;
+  }
+  .insight-box.visible { display: block; }
+  .insight-box strong { color: var(--teal); }
+
+  /* ── Accent box ── */
+  .accent-box {
+    background: var(--accent-light);
+    border: 1px solid rgba(247,148,29,0.25);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+    font-size: 13px;
+    color: var(--grey-dark);
+    line-height: 1.6;
+  }
+  .accent-box strong { color: var(--accent); }
+
+  /* ── Submit ── */
+  .submit-section { text-align: center; padding-top: 8px; }
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--teal), #0099e6);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 20px rgba(0,201,177,0.35);
+    font-family: inherit;
+  }
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0,201,177,0.45);
+  }
+  .submit-btn:active { transform: translateY(0); }
+  .submit-icon { font-size: 18px; }
+
+  .submit-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--grey-mid);
+    line-height: 1.6;
+  }
+  .submit-note a { color: var(--teal); text-decoration: none; }
+
+  /* ── Validation ── */
+  .error-msg {
+    font-size: 12px;
+    color: var(--red);
+    margin-top: 5px;
+    display: none;
+  }
+  .field-error input, .field-error textarea, .field-error select {
+    border-color: var(--red);
+  }
+  .field-error .error-msg { display: block; }
+
+  /* ── Role-specific sections ── */
+  .role-section { display: none; }
+  .role-section.active { display: block; }
+
+  /* ── Footer ── */
+  .site-footer {
+    background: var(--navy);
+    padding: 24px;
+    text-align: center;
+  }
+  .footer-text {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.7;
+  }
+  .footer-text a {
+    color: var(--teal);
+    text-decoration: none;
+  }
+  .footer-brand {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 36px; }
+    .card-body { padding: 20px; }
+    .likert-label-text { font-size: 10px; max-width: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgODAiIHdpZHRoPSIyODAiIGhlaWdodD0iODAiPgogIDwhLS0gS2F0YWx5c3Qgd29yZG1hcmsgLS0+CiAgPHRleHQgeD0iMCIgeT0iNDgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIgogICAgICAgIGZvbnQtc2l6ZT0iNDIiIGZpbGw9IiMxQTZEQjUiIGxldHRlci1zcGFjaW5nPSItMC41Ij5LYXRhbHlzdDwvdGV4dD4KCiAgPCEtLSBTdGFyYnVyc3QgLyBzcGFyayBtYXJrIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzNiwgMTQpIj4KICAgIDwhLS0gTG9uZyBob3Jpem9udGFsIHJheSAtLT4KICAgIDxsaW5lIHgxPSItMTgiIHkxPSIwIiB4Mj0iMTgiIHkyPSIwIiBzdHJva2U9IiMxQTZEQjUiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgICA8IS0tIExvbmcgdmVydGljYWwgcmF5IC0tPgogICAgPGxpbmUgeDE9IjAiIHkxPSItMTgiIHgyPSIwIiB5Mj0iMTgiIHN0cm9rZT0iIzFBNkRCNSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgIDwhLS0gRGlhZ29uYWwgcmF5cyAtLT4KICAgIDxsaW5lIHgxPSItMTIiIHkxPSItMTIiIHgyPSIxMiIgeTI9IjEyIiBzdHJva2U9IiMxQTZEQjUiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8bGluZSB4MT0iMTIiIHkxPSItMTIiIHgyPSItMTIiIHkyPSIxMiIgc3Ryb2tlPSIjMUE2REI1IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPCEtLSBTaG9ydCBpbnRlcm1lZGlhdGUgcmF5cyAtLT4KICAgIDxsaW5lIHgxPSItNiIgeTE9Ii0xNiIgeDI9IjYiIHkyPSIxNiIgc3Ryb2tlPSIjNkNBOEQ4IiBzdHJva2Utd2lkdGg9IjAuOCIvPgogICAgPGxpbmUgeDE9IjYiIHkxPSItMTYiIHgyPSItNiIgeTI9IjE2IiBzdHJva2U9IiM2Q0E4RDgiIHN0cm9rZS13aWR0aD0iMC44Ii8+CiAgICA8bGluZSB4MT0iLTE2IiB5MT0iLTYiIHgyPSIxNiIgeTI9IjYiIHN0cm9rZT0iIzZDQThEOCIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4KICAgIDxsaW5lIHgxPSItMTYiIHkxPSI2IiB4Mj0iMTYiIHkyPSItNiIgc3Ryb2tlPSIjNkNBOEQ4IiBzdHJva2Utd2lkdGg9IjAuOCIvPgogICAgPCEtLSBDZW50cmUgZG90IC0tPgogICAgPGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjIuMiIgZmlsbD0iIzFBNkRCNSIvPgogIDwvZz4KCiAgPCEtLSBUaGluIHNlcGFyYXRvciBsaW5lIC0tPgogIDxsaW5lIHgxPSIwIiB5MT0iNTYiIHgyPSIyNTgiIHkyPSI1NiIgc3Ryb2tlPSIjQjBCRUM1IiBzdHJva2Utd2lkdGg9IjAuOCIvPgoKICA8IS0tIFZpc2lvbiB0byBBY3Rpb24gdGFnbGluZSAtLT4KICA8dGV4dCB4PSIxIiB5PSI3MiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI0MDAiCiAgICAgICAgZm9udC1zaXplPSIxNCIgZmlsbD0iIzZCODA5OSIgbGV0dGVyLXNwYWNpbmc9IjEuMiI+VmlzaW9uIHRvIEFjdGlvbjwvdGV4dD4KPC9zdmc+Cg==" alt="Katalyst Transform · Vision to Action" style="height:46px; display:block; filter:brightness(0) invert(1);">
+    </div>
+    </div>
+    <div class="header-badge">Pre-Session Diagnostic</div>
+  
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-wrapper">
+  <div class="progress-inner">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0% complete</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Katalyst AI Fluency Questionnaire · Katalyst Transform</div>
+    <h1>Where is AI <span>costing you</span> more than it's delivering?</h1>
+    <p class="hero-sub">This short questionnaire maps where AI is genuinely lifting performance — for you personally, for your team or function, and across the wider organisation — and where it is quietly under-delivering.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span class="dot"></span>Approximately 20–25 minutes</div>
+      <div class="hero-meta-item"><span class="dot"></span>Tailored to your role</div>
+      <div class="hero-meta-item"><span class="dot"></span>Strictly confidential</div>
+      <div class="hero-meta-item"><span class="dot"></span>No right or wrong answers</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN FORM -->
+<main class="main">
+  <form id="auditForm" novalidate="">
+
+    <!-- ── SECTION 0: About You ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="section-number">→</div>
+        <div class="card-header-text">
+          <div class="card-title">About You</div>
+          <div class="card-subtitle">Your context shapes every recommendation we make</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <div class="accent-box">
+          <strong>Why this matters:</strong> The same AI capability gap plays out differently depending on your role, sector, and organisation size. Your answers here ensure the audit delivers precise, actionable insight — not generic advice.
+        </div>
+
+        <div class="question-block">
+          <div class="input-row">
+            <div id="nameField">
+              <label class="field-label" for="firstName">First Name <span class="field-required">*</span></label>
+              <input type="text" id="firstName" name="firstName" placeholder="e.g. Sarah" autocomplete="given-name">
+              <div class="error-msg">Please enter your first name</div>
+            </div>
+            <div id="lastNameField">
+              <label class="field-label" for="lastName">Last Name <span class="field-required">*</span></label>
+              <input type="text" id="lastName" name="lastName" placeholder="e.g. Thornton" autocomplete="family-name">
+              <div class="error-msg">Please enter your last name</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="input-row">
+            <div id="emailField">
+              <label class="field-label" for="email">Work Email <span class="field-required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="you@yourorganisation.com" autocomplete="email">
+              <div class="error-msg">Please enter a valid email address</div>
+            </div>
+            <div>
+              <label class="field-label" for="organisation">Organisation <span class="field-required">*</span></label>
+              <input type="text" id="organisation" name="organisation" placeholder="e.g. Apex Financial Group">
+              <div class="error-msg" id="orgError">Please enter your organisation name</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="input-row">
+            <div>
+              <label class="field-label" for="roleSelect">Your Role <span class="field-required">*</span></label>
+              <div class="role-select-wrapper">
+                <select id="roleSelect" name="role" onchange="handleRoleChange(this.value)">
+                  <option value="">— Select your role —</option>
+                  <option value="CEO">Chief Executive Officer (CEO / MD)</option>
+                  <option value="COO">COO / Transformation Director</option>
+                  <option value="CPO">Chief People / HR Officer (CPO / CHRO)</option>
+                  <option value="LD">Group L&amp;D / Talent Director</option>
+                  <option value="CMO">Marketing Director / CMO</option>
+                  <option value="CCO">Commercial / Sales Director / CRO</option>
+                  <option value="CFO">Chief Financial Officer (CFO)</option>
+                  <option value="CAIO">AI Officer / Chief Digital Officer (CAIO / CDO)</option>
+                  <option value="Other">Other C-Suite / Senior Director</option>
+                </select>
+              </div>
+              <div class="error-msg" id="roleError">Please select your role</div>
+            </div>
+            <div>
+              <label class="field-label" for="orgSize">Organisation Size</label>
+              <div class="role-select-wrapper">
+                <select id="orgSize" name="orgSize">
+                  <option value="">— Select headcount —</option>
+                  <option value="50-250">50–250 employees</option>
+                  <option value="251-1000">251–1,000 employees</option>
+                  <option value="1001-5000">1,001–5,000 employees</option>
+                  <option value="5001-20000">5,001–20,000 employees</option>
+                  <option value="20000+">20,000+ employees</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── CEO Functional Lens Prompt (conditional) ── -->
+        <div class="question-block role-section" id="ceoLensBlock">
+          <div class="accent-box" style="margin-bottom:14px;">
+            <strong>Optional — would you like a functional lens on your results?</strong> Many CEOs find that one function is the current strategic priority for AI-enabled performance. Selecting one below adds three short, function-specific questions to sharpen your report — and gives Jonathan a clearer picture for your debrief. Leave blank for the organisation-wide view only.
+          </div>
+          <label class="field-label" for="ceoLens">CEO functional lens (optional)</label>
+          <div class="role-select-wrapper">
+            <select id="ceoLens" name="ceoLens" onchange="handleCeoLensChange(this.value)">
+              <option value="">— No lens, organisation-wide view only —</option>
+              <option value="COO">Operating Model / Transformation</option>
+              <option value="CCO">Commercial / Sales</option>
+              <option value="CMO">Marketing / Brand</option>
+              <option value="CPO">People / HR</option>
+              <option value="LD">L&amp;D / Talent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="question-block" id="sectorBlock">
+          <label class="field-label" for="sector">Sector</label>
+          <div class="role-select-wrapper">
+            <select id="sector" name="sector">
+              <option value="">— Select sector —</option>
+              <option value="Financial Services">Financial Services</option>
+              <option value="Professional Services">Professional Services / Consulting</option>
+              <option value="Technology">Technology / SaaS</option>
+              <option value="Healthcare / Life Sciences">Healthcare / Life Sciences</option>
+              <option value="Retail / Consumer">Retail / Consumer</option>
+              <option value="Manufacturing / Industrial">Manufacturing / Industrial</option>
+              <option value="Real Estate / Property">Real Estate / Property</option>
+              <option value="Energy / Utilities">Energy / Utilities</option>
+              <option value="Media / Communications">Media / Communications</option>
+              <option value="Public Sector / NFP">Public Sector / Not-for-Profit</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SECTION 1: Leadership Capacity ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="section-number">1</div>
+        <div class="card-header-text">
+          <div class="card-title">Leadership Capacity &amp; Time Pressure</div>
+          <div class="card-subtitle">Where is your most valuable resource — attention — actually going?</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <!-- Q1 -->
+        <div class="question-block" id="q1block">
+          <div class="question-label"><span class="q-num">Q1.</span> What proportion of your working week is consumed by tasks that add limited strategic value?</div>
+          <div class="question-hint">Think about meetings you didn't need to attend, manual reporting, admin, information chasing, duplicated effort.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Less than 20%</div>
+              <div class="likert-label-text">About a third</div>
+              <div class="likert-label-text">About half</div>
+              <div class="likert-label-text">More than half</div>
+              <div class="likert-label-text">Over 60%</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q1" id="q1_1" value="1"><label for="q1_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q1" id="q1_2" value="2"><label for="q1_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q1" id="q1_3" value="3"><label for="q1_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q1" id="q1_4" value="4"><label for="q1_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q1" id="q1_5" value="5"><label for="q1_5">5</label></div>
+            </div>
+          </div>
+          <div class="insight-box" id="q1insight">
+            <strong>Benchmark insight:</strong> Senior leaders in high-performing organisations report spending 60–70% of their week on strategic priorities. If you're scoring 3 or above here, you likely have a structural capacity problem that AI can help address — but only with the right activation approach.
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q2.</span> How much genuine capacity does your leadership team — or function — have to focus on the highest-leverage priorities?</div>
+          <div class="question-hint">Not just time in the diary — meaningful, focused attention on what actually drives performance.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Very limited — constantly reactive</div>
+              <div class="likert-label-text">Stretched — rarely proactive</div>
+              <div class="likert-label-text">Mixed — depends on the week</div>
+              <div class="likert-label-text">Good — mostly proactive</div>
+              <div class="likert-label-text">Strong — regularly ahead of the agenda</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q2" id="q2_1" value="1"><label for="q2_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q2" id="q2_2" value="2"><label for="q2_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q2" id="q2_3" value="3"><label for="q2_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q2" id="q2_4" value="4"><label for="q2_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q2" id="q2_5" value="5"><label for="q2_5">5</label></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q3.</span> In your own words — what is the single biggest drain on your personal leadership capacity right now?</div>
+          <div class="question-hint">Be specific. This is often where the most powerful leverage opportunity sits.</div>
+          <textarea name="q4_text" id="q4_text" placeholder="e.g. Too much time in low-quality meetings. Constant context-switching between operational detail and strategic decisions. Manual reporting cycles that pull me into the weeds..."></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SECTION 2: AI Tool Integration ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="section-number">2</div>
+        <div class="card-header-text">
+          <div class="card-title">AI Tool Integration &amp; Adoption</div>
+          <div class="card-subtitle">Having the tools is not the same as using them well</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <!-- Q5 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q4.</span> How widely are AI tools embedded into your organisation's day-to-day operations?</div>
+          <div class="question-hint">Consider the full range — from individual productivity tools to enterprise-wide AI platforms.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Not deployed — largely at exploration stage</div>
+              <div class="likert-label-text">Patchy — a few pockets using tools</div>
+              <div class="likert-label-text">Moderate — several teams using tools regularly</div>
+              <div class="likert-label-text">Broad — most teams have access and use tools</div>
+              <div class="likert-label-text">Deep — AI tools are central to how we operate</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q5" id="q5_1" value="1"><label for="q5_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q5" id="q5_2" value="2"><label for="q5_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q5" id="q5_3" value="3"><label for="q5_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q5" id="q5_4" value="4"><label for="q5_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q5" id="q5_5" value="5"><label for="q5_5">5</label></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q5.</span> How would you rate the quality of AI adoption across your leadership team or function specifically?</div>
+          <div class="question-hint">Not just awareness — actual, consistent, value-generating use in their daily work and decision-making.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Very low — most leaders rarely use AI tools</div>
+              <div class="likert-label-text">Low — sporadic experimentation only</div>
+              <div class="likert-label-text">Mixed — varies significantly across the team</div>
+              <div class="likert-label-text">Good — most leaders use tools regularly</div>
+              <div class="likert-label-text">Excellent — consistently high adoption and output quality</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q6" id="q6_1" value="1"><label for="q6_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q6" id="q6_2" value="2"><label for="q6_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q6" id="q6_3" value="3"><label for="q6_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q6" id="q6_4" value="4"><label for="q6_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q6" id="q6_5" value="5"><label for="q6_5">5</label></div>
+            </div>
+          </div>
+          <div class="insight-box" id="q6insight">
+            <strong>The adoption gap:</strong> Most organisations see a 40–60% gap between AI tool deployment and meaningful adoption. The difference is almost never about the technology — it is about leadership fluency, capability confidence, and a culture that expects AI to be used well.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SECTION 3: Personal & Team Effectiveness ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="section-number">3</div>
+        <div class="card-header-text">
+          <div class="card-title">Personal AI Mastery, Team Fluency &amp; Decision Quality</div>
+          <div class="card-subtitle">From individual capability to consistent commercial performance</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <div class="accent-box">
+          <strong>Why this section matters:</strong> The strongest commercial returns from AI start with the leader. Personal AI mastery shapes team fluency. Team fluency shapes decision quality. Decision quality shapes commercial performance. Your responses here will inform the personal-effectiveness layer of your report.
+        </div>
+
+        <!-- Q9 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q6.</span> How confident are you personally in using AI to enhance your own effectiveness as a senior leader?</div>
+          <div class="question-hint">Think about your ability to direct AI tools, generate quality outputs, make better decisions, and recover meaningful time each week.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Not confident — I avoid it or rarely use it</div>
+              <div class="likert-label-text">Some confidence — I experiment occasionally</div>
+              <div class="likert-label-text">Moderate — I use it but could do much more</div>
+              <div class="likert-label-text">Confident — I use AI tools well most of the time</div>
+              <div class="likert-label-text">Highly confident — it is genuinely transforming how I lead</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q9" id="q9_1" value="1"><label for="q9_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q9" id="q9_2" value="2"><label for="q9_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q9" id="q9_3" value="3"><label for="q9_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q9" id="q9_4" value="4"><label for="q9_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q9" id="q9_5" value="5"><label for="q9_5">5</label></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q9b — reflective question on personal AI mastery -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q7.</span> If your own AI fluency was operating at its highest level, what would change for you personally — in capacity, decision quality, or leadership effectiveness?</div>
+          <div class="question-hint">Be specific. Think about the meetings you'd prepare differently, the analysis you could do yourself rather than wait on, the time you'd recover, the conversations you could have at a higher level. This shapes the personal-mastery section of your report.</div>
+          <textarea name="q9b_text" id="q9b_text" placeholder="e.g. I would recover 6–8 hours a week from analysis, briefing prep and synthesising reports — time I would invest in customers, my top team, and strategic thinking. I would walk into ExCo meetings with my own pre-analysis rather than relying on others. My decisions on the £multi-million calls would be sharper because I&#39;d have stress-tested them with AI before the room. I&#39;d lead with more authority on the AI agenda because I&#39;d have personal credibility, not just commissioned views..."></textarea>
+        </div>
+
+        <!-- Q9c — Depth of personal AI tool engagement -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q8.</span> How would you describe your current depth of personal engagement with AI tools in your working week?</div>
+          <div class="question-hint">This is a question about how you actually use AI today — not how you think you should be using it. Honest answers produce the most useful report. Most senior leaders sit at level 2 or 3.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Minimal — I rarely use AI tools myself in my work</div>
+              <div class="likert-label-text">Light — occasional use of a chatbot for drafting or quick questions</div>
+              <div class="likert-label-text">Regular — I use AI tools weekly for drafting, summarising, research</div>
+              <div class="likert-label-text">Embedded — AI tools are integrated into how I prepare, decide and lead daily</div>
+              <div class="likert-label-text">Advanced — I use multiple AI tools, custom workflows, agents or coding/data integrations</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q9c" id="q9c_1" value="1"><label for="q9c_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q9c" id="q9c_2" value="2"><label for="q9c_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q9c" id="q9c_3" value="3"><label for="q9c_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q9c" id="q9c_4" value="4"><label for="q9c_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q9c" id="q9c_5" value="5"><label for="q9c_5">5</label></div>
+            </div>
+          </div>
+          <div class="insight-box visible">
+            <strong>Why this matters:</strong> The clearest predictor of AI's commercial impact on a leader is not how much AI training they have had — it is how deeply integrated the tools are into their actual working week. Most senior leaders are still operating one or two levels below where their role and remuneration would warrant.
+          </div>
+        </div>
+
+        <!-- Q9d — Which AI tools and what for (open) -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q9.</span> Which AI tools do you personally use today — and what do you mainly use them for?</div>
+          <div class="question-hint">Name the tools and the actual use cases. Examples might include: ChatGPT or Claude for drafting and analysis; Microsoft Copilot in your daily flow; Claude Code or Cursor for technical work; agentic tools like Claude in Chrome or Cowork; Gemini for research; specialist tools (Perplexity, Notion AI, Otter, Granola, etc.). If you mostly don't use AI tools, say so — that is also useful data.</div>
+          <textarea name="q9d_text" id="q9d_text" placeholder="e.g. ChatGPT Plus daily for drafting board papers, summarising reports, sense-checking strategy. Microsoft Copilot in Outlook and Teams for meeting recaps. Claude for longer-form analysis and writing — I find the reasoning stronger for nuanced work. Perplexity for research with sources. Recently started using Claude in Chrome for browser-based research. Have not yet used coding or agentic tools but actively considering. My team mostly uses ChatGPT free tier — a clear gap I want to close..."></textarea>
+        </div>
+
+        <!-- Q9e — Formal AI training received -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q10.</span> What level of formal AI training have you personally received that is genuinely tailored to your role and how you lead?</div>
+          <div class="question-hint">By formal we mean structured development — not self-directed reading or experimentation, however valuable that has been. Most senior leaders score 1 or 2 here. That is the gap Katalyst's work is designed to close.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">None — entirely self-taught through experimentation</div>
+              <div class="likert-label-text">Generic — basic awareness sessions or overview webinars only</div>
+              <div class="likert-label-text">Some — practical training on specific tools, not on leadership use</div>
+              <div class="likert-label-text">Good — structured development on AI for leaders, not yet role-specific</div>
+              <div class="likert-label-text">Strong — personalised, role-specific AI capability development</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q9e" id="q9e_1" value="1"><label for="q9e_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q9e" id="q9e_2" value="2"><label for="q9e_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q9e" id="q9e_3" value="3"><label for="q9e_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q9e" id="q9e_4" value="4"><label for="q9e_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q9e" id="q9e_5" value="5"><label for="q9e_5">5</label></div>
+            </div>
+          </div>
+          <div class="insight-box visible">
+            <strong>The training gap:</strong> Almost no senior leader has received AI training that is both role-specific and behaviourally focused. Generic awareness sessions have created widespread familiarity but very little behaviour change. The leaders pulling ahead are those who have invested in structured, personalised AI mastery — not another awareness webinar.
+          </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q11.</span> How would you rate your team's collective AI fluency — their ability to use AI tools well, consistently, and commercially?</div>
+          <div class="question-hint">Fluency is not just awareness. It is the ability to direct AI purposefully, judge output quality, and integrate AI into how decisions get made.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Very low — most have limited or no practical fluency</div>
+              <div class="likert-label-text">Low — awareness without real application</div>
+              <div class="likert-label-text">Mixed — big variation across the team</div>
+              <div class="likert-label-text">Good — most have a reasonable working fluency</div>
+              <div class="likert-label-text">High — team is genuinely AI-enabled in how they lead</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q10" id="q10_1" value="1"><label for="q10_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q10" id="q10_2" value="2"><label for="q10_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q10" id="q10_3" value="3"><label for="q10_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q10" id="q10_4" value="4"><label for="q10_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q10" id="q10_5" value="5"><label for="q10_5">5</label></div>
+            </div>
+          </div>
+          <div class="insight-box" id="q10insight">
+            <strong>The fluency gap costs money:</strong> A senior leader working 50 hours a week at £200K+ package who recovers just 5 hours of high-value time per week through AI represents over £25,000 of recaptured leadership capacity per year — before team multiplier effects are counted.
+          </div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q12.</span> To what extent is AI genuinely changing how decisions are made in your organisation?</div>
+          <div class="question-hint">Not the narrative — the reality. Are decisions faster, better informed, and less dependent on gut instinct or slow data cycles?</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Not at all — decisions are made as they always were</div>
+              <div class="likert-label-text">Minimally — AI occasionally informs decisions</div>
+              <div class="likert-label-text">Somewhat — AI inputs are used but inconsistently</div>
+              <div class="likert-label-text">Noticeably — decisions are faster and better informed</div>
+              <div class="likert-label-text">Significantly — AI is embedded in how we lead and decide</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q11" id="q11_1" value="1"><label for="q11_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q11" id="q11_2" value="2"><label for="q11_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q11" id="q11_3" value="3"><label for="q11_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q11" id="q11_4" value="4"><label for="q11_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q11" id="q11_5" value="5"><label for="q11_5">5</label></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q13.</span> Where is the biggest gap between what AI could be delivering for you and what it is actually delivering today?</div>
+          <div class="question-hint">Think about your own performance, your team's output, decision quality, speed to insight, or commercial results.</div>
+          <textarea name="q12_text" id="q12_text" placeholder="e.g. We are using AI for basic content but not for strategic analysis or decision support. My team&#39;s output quality could be dramatically higher if they knew how to prompt well. We have the tools but no one is actually accountable for driving adoption..."></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SECTION 4: AI Enablement Programmes ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="section-number">4</div>
+        <div class="card-header-text">
+          <div class="card-title">AI Enablement &amp; People Development</div>
+          <div class="card-subtitle">What's been deployed — and what results is it actually generating?</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <!-- Q13 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q14.</span> How would you describe the current state of AI enablement and upskilling in your organisation?</div>
+          <div class="question-hint">This includes formal training, coaching, communities of practice, self-directed learning, or externally delivered programmes.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Nothing formal in place</div>
+              <div class="likert-label-text">Early stage — initial steps only</div>
+              <div class="likert-label-text">Developing — some initiatives but not systematic</div>
+              <div class="likert-label-text">Active — structured programmes are running</div>
+              <div class="likert-label-text">Comprehensive — scaled, embedded, and continuously improving</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q13" id="q13_1" value="1"><label for="q13_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q13" id="q13_2" value="2"><label for="q13_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q13" id="q13_3" value="3"><label for="q13_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q13" id="q13_4" value="4"><label for="q13_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q13" id="q13_5" value="5"><label for="q13_5">5</label></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q14 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q15.</span> How satisfied are you with the results from AI enablement investments made so far?</div>
+          <div class="question-hint">Consider behaviour change, capability uplift, time saved, and commercial impact — not just training completion rates.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Very dissatisfied — poor return on investment</div>
+              <div class="likert-label-text">Dissatisfied — some progress but well below expectation</div>
+              <div class="likert-label-text">Neutral — some progress, hard to measure real impact</div>
+              <div class="likert-label-text">Satisfied — reasonable results overall</div>
+              <div class="likert-label-text">Very satisfied — clear, measurable, commercial impact</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q14" id="q14_1" value="1"><label for="q14_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q14" id="q14_2" value="2"><label for="q14_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q14" id="q14_3" value="3"><label for="q14_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q14" id="q14_4" value="4"><label for="q14_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q14" id="q14_5" value="5"><label for="q14_5">5</label></div>
+            </div>
+          </div>
+          <div class="insight-box" id="q14insight">
+            <strong>Why most AI training underdelivers:</strong> Generic AI training courses improve awareness but rarely change behaviour at leadership level. The missing ingredient is personalised, role-specific coaching that connects AI capability directly to how that individual leads, decides, and performs commercially.
+          </div>
+        </div>
+
+        <!-- Q15 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q16.</span> What has prevented a more ambitious AI enablement programme from taking hold in your organisation?</div>
+          <div class="question-hint">Be direct. This is often the most revealing question in the whole diagnostic.</div>
+          <textarea name="q15_text" id="q15_text" placeholder="e.g. We have not had a clear owner for this. Leadership buy-in at the top has been inconsistent. Budget was approved for tools but not for developing the people who need to use them. We tried a training programme but it did not translate into behaviour change..."></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SECTION 5: Measurement & ROI ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="section-number">5</div>
+        <div class="card-header-text">
+          <div class="card-title">Measurement &amp; Financial Return</div>
+          <div class="card-subtitle">What you cannot measure, you cannot improve — or defend</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <!-- Q16 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q17.</span> How clearly are you currently measuring the return on your AI investments?</div>
+          <div class="question-hint">This includes tools, platforms, training, and time investments — mapped to tangible outputs and commercial outcomes.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Not at all — no formal measurement in place</div>
+              <div class="likert-label-text">Minimally — we track usage but not outcomes</div>
+              <div class="likert-label-text">Partially — some areas are measured, most are not</div>
+              <div class="likert-label-text">Reasonably well — meaningful metrics in place</div>
+              <div class="likert-label-text">Very clearly — ROI is tracked, reported, and improving</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q16" id="q16_1" value="1"><label for="q16_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q16" id="q16_2" value="2"><label for="q16_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q16" id="q16_3" value="3"><label for="q16_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q16" id="q16_4" value="4"><label for="q16_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q16" id="q16_5" value="5"><label for="q16_5">5</label></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q17 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q18.</span> To what extent can you connect AI adoption directly to measurable business outcomes?</div>
+          <div class="question-hint">For example: faster decision cycles, cost reduction, revenue uplift, productivity gains, talent retention, or risk reduction.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Cannot — no clear line of sight to business outcomes</div>
+              <div class="likert-label-text">Weak — some correlation but nothing compelling</div>
+              <div class="likert-label-text">Partial — can show impact in some areas</div>
+              <div class="likert-label-text">Good — clear impact in several priority areas</div>
+              <div class="likert-label-text">Strong — AI impact is embedded in how we track performance</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q17" id="q17_1" value="1"><label for="q17_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q17" id="q17_2" value="2"><label for="q17_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q17" id="q17_3" value="3"><label for="q17_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q17" id="q17_4" value="4"><label for="q17_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q17" id="q17_5" value="5"><label for="q17_5">5</label></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q18 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q19.</span> How aligned is your leadership team on the commercial case for investing further in AI capability?</div>
+          <div class="question-hint">Not whether they agree AI is important — but whether they have a shared, commercially grounded view on what it is worth investing in, and why.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Not aligned — significant divergence in views</div>
+              <div class="likert-label-text">Low alignment — awareness but no shared conviction</div>
+              <div class="likert-label-text">Partial — agreement in principle, gaps in practice</div>
+              <div class="likert-label-text">Good — broadly aligned on direction and investment</div>
+              <div class="likert-label-text">Strongly aligned — shared commercial vision and commitment</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q18" id="q18_1" value="1"><label for="q18_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q18" id="q18_2" value="2"><label for="q18_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q18" id="q18_3" value="3"><label for="q18_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q18" id="q18_4" value="4"><label for="q18_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q18" id="q18_5" value="5"><label for="q18_5">5</label></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q19 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q20.</span> If you could put a rough financial figure on the cost of your organisation's current AI capability gap, what would that number be?</div>
+          <div class="question-hint">Think about it this way: if your leadership team were operating at full AI-enabled effectiveness, what would change — and what would that be worth commercially each year?</div>
+          <textarea name="q19_text" id="q19_text" placeholder="e.g. Hard to quantify precisely but I suspect we are leaving significant productivity gains on the table. If each senior leader recovered 5 hours per week at their fully loaded cost, that would be several hundred thousand pounds annually. The bigger number is the decisions we are making more slowly than we should be..."></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SECTION 6: Board, Trust & Governance ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="section-number">6</div>
+        <div class="card-header-text">
+          <div class="card-title">Board, Trust &amp; Governance</div>
+          <div class="card-subtitle">How AI is being held to account at the top — and what keeps you up at night</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <div class="accent-box">
+          <strong>Why this section matters:</strong> The strategic conversations happening at board level on AI — and the unspoken risks — define how confidently your organisation can move. The leaders pulling ahead are not those moving fastest, but those moving fastest with the clearest view of what could go wrong.
+        </div>
+
+        <!-- Q21 Board Likert -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q21.</span> How would you rate the quality of AI conversation at your board or executive committee — strategic, governance, ethical, commercial?</div>
+          <div class="question-hint">Think beyond the AI strategy presentation. Consider the depth, frequency and honesty of board-level engagement on what AI is actually doing, where it is creating risk, and how it is shaping your competitive position.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Absent — AI rarely discussed at board level</div>
+              <div class="likert-label-text">Surface — occasional updates, limited depth</div>
+              <div class="likert-label-text">Developing — periodic strategic discussion, gaps in governance</div>
+              <div class="likert-label-text">Good — regular, substantive engagement at board level</div>
+              <div class="likert-label-text">Excellent — AI is integral to how the board thinks about strategy and risk</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q21_board" id="q21b_1" value="1"><label for="q21b_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q21_board" id="q21b_2" value="2"><label for="q21b_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q21_board" id="q21b_3" value="3"><label for="q21b_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q21_board" id="q21b_4" value="4"><label for="q21b_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q21_board" id="q21b_5" value="5"><label for="q21b_5">5</label></div>
+            </div>
+          </div>
+          <div class="insight-box visible">
+            <strong>Board-level signal:</strong> The boards moving from passive AI awareness to active AI governance are the ones that turn early experimentation into durable competitive advantage. Where this conversation is absent or shallow, even strong AI investment tends to under-deliver.
+          </div>
+        </div>
+
+        <!-- Q22 Governance / risk reflective -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q22.</span> What is the AI-related risk that genuinely worries you most — and what would good look like in mitigating it?</div>
+          <div class="question-hint">Be honest. The risks senior leaders most often privately worry about — and rarely raise — are reputational exposure, model reliance without judgement, regulatory shifts, IP and data leakage, the trust gap with customers, and the gap between what their organisation is saying about AI and what it is actually doing.</div>
+          <textarea name="q21b_text" id="q21b_text" placeholder="e.g. Our biggest risk is reputational — we have moved fast on customer-facing AI without yet building the judgement layer to catch errors before they go public. The harder risk is internal trust: people see leadership using language about AI that doesn&#39;t match what they&#39;re seeing in practice. What good looks like is a governance layer that doesn&#39;t slow us down but does catch what matters — and a leadership team genuinely fluent enough to know what they&#39;re approving..."></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SECTION 7: Culture & Embedding ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="section-number">7</div>
+        <div class="card-header-text">
+          <div class="card-title">AI Culture &amp; Embedding</div>
+          <div class="card-subtitle">The difference between a tool deployment and a transformation</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <!-- Q20 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q23.</span> How deeply is AI-enabled working embedded in your organisation's culture and ways of working?</div>
+          <div class="question-hint">Not whether people have access to tools — but whether AI is genuinely part of how work gets done, decisions get made, and performance gets driven.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Not embedded — it is still an IT or innovation initiative</div>
+              <div class="likert-label-text">Surface level — awareness without real culture change</div>
+              <div class="likert-label-text">Emerging — some cultural shift, pockets of excellence</div>
+              <div class="likert-label-text">Developing — AI is becoming part of how we think and operate</div>
+              <div class="likert-label-text">Embedded — AI-enabled performance is a cultural norm</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q20" id="q20_1" value="1"><label for="q20_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q20" id="q20_2" value="2"><label for="q20_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q20" id="q20_3" value="3"><label for="q20_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q20" id="q20_4" value="4"><label for="q20_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q20" id="q20_5" value="5"><label for="q20_5">5</label></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q21 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q24.</span> How effectively is AI adoption being modelled and led from the top of your organisation?</div>
+          <div class="question-hint">Culture follows leadership behaviour. If the senior team is not visibly using and advocating AI, neither will the rest of the organisation.</div>
+          <div class="likert-container">
+            <div class="likert-labels">
+              <div class="likert-label-text">Not at all — leadership is not modelling AI use</div>
+              <div class="likert-label-text">Weakly — leadership pays lip service but does not model</div>
+              <div class="likert-label-text">Partially — some leaders model it, others do not</div>
+              <div class="likert-label-text">Well — most of the leadership team model AI use actively</div>
+              <div class="likert-label-text">Excellently — leadership visibly leads, coaches and expects AI use</div>
+            </div>
+            <div class="likert-options">
+              <div class="likert-option"><input type="radio" name="q21" id="q21_1" value="1"><label for="q21_1">1</label></div>
+              <div class="likert-option"><input type="radio" name="q21" id="q21_2" value="2"><label for="q21_2">2</label></div>
+              <div class="likert-option"><input type="radio" name="q21" id="q21_3" value="3"><label for="q21_3">3</label></div>
+              <div class="likert-option"><input type="radio" name="q21" id="q21_4" value="4"><label for="q21_4">4</label></div>
+              <div class="likert-option"><input type="radio" name="q21" id="q21_5" value="5"><label for="q21_5">5</label></div>
+            </div>
+          </div>
+          <div class="insight-box" id="q21insight">
+            <strong>The leadership multiplier:</strong> Research consistently shows that when C-suite leaders visibly use and champion AI tools, adoption rates in their organisations are 3–4x higher than in organisations where AI adoption is delegated to IT or L&amp;D alone.
+          </div>
+        </div>
+
+        <!-- Q22 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q25.</span> What would need to change in the next 90 days to create a genuine step-change in AI-enabled performance across your leadership team?</div>
+          <div class="question-hint">This is your most important answer. Be specific about what is actually holding you back — and what a meaningful breakthrough would look like.</div>
+          <textarea name="q22_text" id="q22_text" placeholder="e.g. We need a clear owner and accountability structure for AI capability development. The leadership team needs hands-on coaching — not another awareness session. We need to define what good looks like and measure against it. The CEO needs to be visibly leading from the front on this..."></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SECTION 8: How You Engage and Learn (VAK + LS9) ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="section-number">8</div>
+        <div class="card-header-text">
+          <div class="card-title">How You Engage and Learn</div>
+          <div class="card-subtitle">Four short scenario questions — they shape how your report is written for you</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <div class="accent-box">
+          <strong>Why this section matters:</strong> Generic reports get skim-read. Reports written in the way you actually process information — visual, auditory or kinaesthetic — and pitched at the level of challenge that lands with you, get used. Your answers here directly shape how your report is structured and how Jonathan will frame the findings.
+        </div>
+
+        <!-- Q26 VAK 1 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q26.</span> When you're preparing for a difficult board or ExCo meeting, what helps you most?</div>
+          <div class="question-hint">There's no right answer — go with what genuinely works for you most of the time.</div>
+          <div class="vak-options">
+            <div class="likert-option" style="display:block; margin-bottom:10px;">
+              <input type="radio" name="vak1" id="vak1_v" value="V">
+              <label for="vak1_v" style="display:block; padding:14px; border-radius:8px; cursor:pointer; line-height:1.5;">A clear written brief, slides or a structured framework I can map out visually</label>
+            </div>
+            <div class="likert-option" style="display:block; margin-bottom:10px;">
+              <input type="radio" name="vak1" id="vak1_a" value="A">
+              <label for="vak1_a" style="display:block; padding:14px; border-radius:8px; cursor:pointer; line-height:1.5;">A conversation — talking it through with someone I trust until it's clear in my head</label>
+            </div>
+            <div class="likert-option" style="display:block; margin-bottom:10px;">
+              <input type="radio" name="vak1" id="vak1_k" value="K">
+              <label for="vak1_k" style="display:block; padding:14px; border-radius:8px; cursor:pointer; line-height:1.5;">Working through the actual scenario — drafting, rehearsing, walking the room before I'm in it</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q27 VAK 2 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q27.</span> A complex new strategic situation lands on your desk. What do you reach for first?</div>
+          <div class="question-hint">First instinct is the right answer — don't overthink this one.</div>
+          <div class="vak-options">
+            <div class="likert-option" style="display:block; margin-bottom:10px;">
+              <input type="radio" name="vak2" id="vak2_v" value="V">
+              <label for="vak2_v" style="display:block; padding:14px; border-radius:8px; cursor:pointer; line-height:1.5;">A diagram, a structured doc, or pulling the data into a clear view — I think best when I can see the shape of it</label>
+            </div>
+            <div class="likert-option" style="display:block; margin-bottom:10px;">
+              <input type="radio" name="vak2" id="vak2_a" value="A">
+              <label for="vak2_a" style="display:block; padding:14px; border-radius:8px; cursor:pointer; line-height:1.5;">A call with two or three people who know the territory — I think best by talking it out</label>
+            </div>
+            <div class="likert-option" style="display:block; margin-bottom:10px;">
+              <input type="radio" name="vak2" id="vak2_k" value="K">
+              <label for="vak2_k" style="display:block; padding:14px; border-radius:8px; cursor:pointer; line-height:1.5;">A first draft, a quick prototype, or running a small test — I think best by doing</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q28 VAK 3 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q28.</span> When you're learning a new tool or framework that you actually need to use, what works best for you?</div>
+          <div class="question-hint">Not what feels professionally polished to say — what genuinely lands and sticks for you.</div>
+          <div class="vak-options">
+            <div class="likert-option" style="display:block; margin-bottom:10px;">
+              <input type="radio" name="vak3" id="vak3_v" value="V">
+              <label for="vak3_v" style="display:block; padding:14px; border-radius:8px; cursor:pointer; line-height:1.5;">A clear written guide, framework, or model I can study and refer back to</label>
+            </div>
+            <div class="likert-option" style="display:block; margin-bottom:10px;">
+              <input type="radio" name="vak3" id="vak3_a" value="A">
+              <label for="vak3_a" style="display:block; padding:14px; border-radius:8px; cursor:pointer; line-height:1.5;">A walkthrough or briefing from someone who knows it — I want to hear it explained</label>
+            </div>
+            <div class="likert-option" style="display:block; margin-bottom:10px;">
+              <input type="radio" name="vak3" id="vak3_k" value="K">
+              <label for="vak3_k" style="display:block; padding:14px; border-radius:8px; cursor:pointer; line-height:1.5;">Putting it straight to work on something real — I learn it by using it</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q29 LS9 -->
+        <div class="question-block">
+          <div class="question-label"><span class="q-num">Q29.</span> A trusted advisor pushes back hard on a position you've taken — they think you're wrong. What's your most common response?</div>
+          <div class="question-hint">Honest answer matters here. This shapes how directly your report and any future conversations will engage with the harder findings.</div>
+          <div class="vak-options">
+            <div class="likert-option" style="display:block; margin-bottom:10px;">
+              <input type="radio" name="ls9" id="ls9_a" value="A">
+              <label for="ls9_a" style="display:block; padding:14px; border-radius:8px; cursor:pointer; line-height:1.5;">I'll engage directly in the moment — I'd rather argue it out and find out where we land</label>
+            </div>
+            <div class="likert-option" style="display:block; margin-bottom:10px;">
+              <input type="radio" name="ls9" id="ls9_b" value="B">
+              <label for="ls9_b" style="display:block; padding:14px; border-radius:8px; cursor:pointer; line-height:1.5;">I'll take it in, sit with it, and come back to them with my response when I've thought it through</label>
+            </div>
+            <div class="likert-option" style="display:block; margin-bottom:10px;">
+              <input type="radio" name="ls9" id="ls9_c" value="C">
+              <label for="ls9_c" style="display:block; padding:14px; border-radius:8px; cursor:pointer; line-height:1.5;">I'll ask for the evidence and reasoning — if it's compelling I'll change my position; if not, I won't</label>
+            </div>
+            <div class="likert-option" style="display:block; margin-bottom:10px;">
+              <input type="radio" name="ls9" id="ls9_d" value="D">
+              <label for="ls9_d" style="display:block; padding:14px; border-radius:8px; cursor:pointer; line-height:1.5;">I'll zoom out — what's the bigger frame here, what are we really trying to achieve, does this disagreement actually matter?</label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SECTION 9: Function-Specific AI Leverage (conditional) ── -->
+    <div class="card role-section" id="functionSection">
+      <div class="card-header">
+        <div class="section-number">9</div>
+        <div class="card-header-text">
+          <div class="card-title" id="functionTitle">AI Leverage in Your Function</div>
+          <div class="card-subtitle" id="functionSubtitle">Where AI capability translates directly into commercial performance for your team</div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <div class="accent-box" id="functionIntro">
+          <strong>Why this section matters:</strong> Generic AI fluency means little without functional impact. The questions below pinpoint the highest-value AI applications for your role — and identify where the gap between potential and reality is costing you most.
+        </div>
+
+        <!-- ── COMMERCIAL / SALES (CCO) ── -->
+        <div class="role-section" id="ccoQuestions">
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q30.</span> How effectively is AI being used to improve sales productivity — qualification, pipeline progression, deal velocity and forecast accuracy?</div>
+            <div class="question-hint">Think beyond CRM hygiene — consider AI's actual impact on revenue per rep, cycle time, and conversion at each stage.</div>
+            <div class="likert-container">
+              <div class="likert-labels">
+                <div class="likert-label-text">Not at all — sellers operate as they did three years ago</div>
+                <div class="likert-label-text">Limited — adopted in pockets, no measurable lift</div>
+                <div class="likert-label-text">Mixed — some efficiency gains, no productivity step-change</div>
+                <div class="likert-label-text">Strong — clear improvements in velocity or conversion</div>
+                <div class="likert-label-text">Transformational — AI is changing our commercial model</div>
+              </div>
+              <div class="likert-options">
+                <div class="likert-option"><input type="radio" name="q23_cco" id="q23_cco_1" value="1"><label for="q23_cco_1">1</label></div>
+                <div class="likert-option"><input type="radio" name="q23_cco" id="q23_cco_2" value="2"><label for="q23_cco_2">2</label></div>
+                <div class="likert-option"><input type="radio" name="q23_cco" id="q23_cco_3" value="3"><label for="q23_cco_3">3</label></div>
+                <div class="likert-option"><input type="radio" name="q23_cco" id="q23_cco_4" value="4"><label for="q23_cco_4">4</label></div>
+                <div class="likert-option"><input type="radio" name="q23_cco" id="q23_cco_5" value="5"><label for="q23_cco_5">5</label></div>
+              </div>
+            </div>
+            <div class="insight-box visible">
+              <strong>Commercial benchmark:</strong> Revenue teams with AI-fluent leaders are seeing 20–30% productivity gains per seller and forecast accuracy improvements of 15–25%. The gap is rarely the tech — it's whether sales leaders can coach AI-enabled selling behaviours and rebuild the operating rhythm around them.
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q31.</span> How well does your commercial team use AI for account intelligence, buying-signal analysis and personalised outreach at scale?</div>
+            <div class="question-hint">From cold prospecting to enterprise account planning — is AI compressing research time and sharpening targeting, or just adding noise?</div>
+            <div class="likert-container">
+              <div class="likert-labels">
+                <div class="likert-label-text">Not at all — still manual research and generic outreach</div>
+                <div class="likert-label-text">Basic — surface-level enrichment only</div>
+                <div class="likert-label-text">Developing — used by best reps, not embedded</div>
+                <div class="likert-label-text">Strong — systemic intelligence and targeted outreach</div>
+                <div class="likert-label-text">Excellent — measurable lift in meeting and conversion rates</div>
+              </div>
+              <div class="likert-options">
+                <div class="likert-option"><input type="radio" name="q24_cco" id="q24_cco_1" value="1"><label for="q24_cco_1">1</label></div>
+                <div class="likert-option"><input type="radio" name="q24_cco" id="q24_cco_2" value="2"><label for="q24_cco_2">2</label></div>
+                <div class="likert-option"><input type="radio" name="q24_cco" id="q24_cco_3" value="3"><label for="q24_cco_3">3</label></div>
+                <div class="likert-option"><input type="radio" name="q24_cco" id="q24_cco_4" value="4"><label for="q24_cco_4">4</label></div>
+                <div class="likert-option"><input type="radio" name="q24_cco" id="q24_cco_5" value="5"><label for="q24_cco_5">5</label></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q32.</span> Where in your commercial operation is AI most under-leveraged today — and what would unlocking it be worth in revenue or margin terms?</div>
+            <div class="question-hint">Be specific: pipeline coverage, win rate, average deal size, sales cycle, retention, expansion revenue, cost-to-serve. Where is the biggest commercial prize?</div>
+            <textarea name="q25_cco_text" id="q25_cco_text" placeholder="e.g. Our reps still spend 60% of their week on non-selling tasks. AI-augmented prep, proposal generation and follow-up could realistically recover 8–10 hours per rep per week — across 40 reps that is meaningful capacity. Forecast accuracy is also weak; we believe AI-driven deal scoring could add several million in pipeline confidence..."></textarea>
+          </div>
+
+        </div>
+
+        <!-- ── MARKETING / CMO ── -->
+        <div class="role-section" id="cmoQuestions">
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q30.</span> How effectively is AI being used to compress your marketing production cycle — campaigns, content, creative, briefs and approvals?</div>
+            <div class="question-hint">Consider speed-to-market, agency dependency, internal capacity, and whether quality has held up as volume has increased.</div>
+            <div class="likert-container">
+              <div class="likert-labels">
+                <div class="likert-label-text">Not at all — production cycles unchanged</div>
+                <div class="likert-label-text">Limited — minor time savings only</div>
+                <div class="likert-label-text">Mixed — faster in pockets, inconsistent quality</div>
+                <div class="likert-label-text">Strong — meaningful cycle compression with quality held</div>
+                <div class="likert-label-text">Transformational — re-engineered how marketing operates</div>
+              </div>
+              <div class="likert-options">
+                <div class="likert-option"><input type="radio" name="q23_cmo" id="q23_cmo_1" value="1"><label for="q23_cmo_1">1</label></div>
+                <div class="likert-option"><input type="radio" name="q23_cmo" id="q23_cmo_2" value="2"><label for="q23_cmo_2">2</label></div>
+                <div class="likert-option"><input type="radio" name="q23_cmo" id="q23_cmo_3" value="3"><label for="q23_cmo_3">3</label></div>
+                <div class="likert-option"><input type="radio" name="q23_cmo" id="q23_cmo_4" value="4"><label for="q23_cmo_4">4</label></div>
+                <div class="likert-option"><input type="radio" name="q23_cmo" id="q23_cmo_5" value="5"><label for="q23_cmo_5">5</label></div>
+              </div>
+            </div>
+            <div class="insight-box visible">
+              <strong>Marketing benchmark:</strong> AI-fluent marketing functions are running 3–5x more campaign variants at 30–50% lower agency cost, with significantly faster test-and-learn cycles. The differentiator is rarely tooling — it is whether marketing leaders have rebuilt the operating model and capability profile of their team around AI-enabled production.
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q31.</span> How well is AI improving your personalisation, segmentation, attribution and ROI measurement across the customer journey?</div>
+            <div class="question-hint">Think beyond automation — is AI sharpening targeting, lifting conversion, and giving you defensible commercial answers on what marketing investment is delivering?</div>
+            <div class="likert-container">
+              <div class="likert-labels">
+                <div class="likert-label-text">Not at all — measurement and targeting unchanged</div>
+                <div class="likert-label-text">Basic — minor segmentation gains</div>
+                <div class="likert-label-text">Developing — improved targeting, weak attribution</div>
+                <div class="likert-label-text">Strong — measurable lift in conversion and ROI clarity</div>
+                <div class="likert-label-text">Excellent — AI driving allocation and commercial decisions</div>
+              </div>
+              <div class="likert-options">
+                <div class="likert-option"><input type="radio" name="q24_cmo" id="q24_cmo_1" value="1"><label for="q24_cmo_1">1</label></div>
+                <div class="likert-option"><input type="radio" name="q24_cmo" id="q24_cmo_2" value="2"><label for="q24_cmo_2">2</label></div>
+                <div class="likert-option"><input type="radio" name="q24_cmo" id="q24_cmo_3" value="3"><label for="q24_cmo_3">3</label></div>
+                <div class="likert-option"><input type="radio" name="q24_cmo" id="q24_cmo_4" value="4"><label for="q24_cmo_4">4</label></div>
+                <div class="likert-option"><input type="radio" name="q24_cmo" id="q24_cmo_5" value="5"><label for="q24_cmo_5">5</label></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q32.</span> Where in your marketing function is AI most under-leveraged today — and what would unlocking it be worth in growth, efficiency or competitive terms?</div>
+            <div class="question-hint">Be specific: campaign velocity, agency cost, content quality, attribution, CAC, LTV, brand consistency, lead-to-revenue conversion. Where is the highest-value gap?</div>
+            <textarea name="q25_cmo_text" id="q25_cmo_text" placeholder="e.g. Our content production is still bottlenecked through agencies — AI-enabled in-housing of brief, draft and variant production could halve agency spend and double output. Attribution remains a board-level frustration; we believe AI-driven mix modelling could finally give us defensible ROI numbers. Personalisation at scale is the biggest commercial prize..."></textarea>
+          </div>
+
+        </div>
+
+        <!-- ── HR / CPO / CHRO ── -->
+        <div class="role-section" id="cpoQuestions">
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q30.</span> How effectively is AI being used across your people function — talent acquisition, workforce planning, employee experience, comp, policy and case work?</div>
+            <div class="question-hint">Consider cycle times, quality of hire, manager support, HRBP capacity, and the volume of low-value administrative work still consuming your team.</div>
+            <div class="likert-container">
+              <div class="likert-labels">
+                <div class="likert-label-text">Not at all — HR operates as it did three years ago</div>
+                <div class="likert-label-text">Limited — point solutions in TA only</div>
+                <div class="likert-label-text">Mixed — efficiency gains, no strategic step-change</div>
+                <div class="likert-label-text">Strong — meaningful capacity released across HR</div>
+                <div class="likert-label-text">Transformational — re-engineered the people operating model</div>
+              </div>
+              <div class="likert-options">
+                <div class="likert-option"><input type="radio" name="q23_cpo" id="q23_cpo_1" value="1"><label for="q23_cpo_1">1</label></div>
+                <div class="likert-option"><input type="radio" name="q23_cpo" id="q23_cpo_2" value="2"><label for="q23_cpo_2">2</label></div>
+                <div class="likert-option"><input type="radio" name="q23_cpo" id="q23_cpo_3" value="3"><label for="q23_cpo_3">3</label></div>
+                <div class="likert-option"><input type="radio" name="q23_cpo" id="q23_cpo_4" value="4"><label for="q23_cpo_4">4</label></div>
+                <div class="likert-option"><input type="radio" name="q23_cpo" id="q23_cpo_5" value="5"><label for="q23_cpo_5">5</label></div>
+              </div>
+            </div>
+            <div class="insight-box visible">
+              <strong>People function benchmark:</strong> AI-enabled HR functions are reducing time-to-hire by 30–40%, releasing 25–35% of HRBP capacity from low-value admin, and giving managers materially better real-time people insight. The bottleneck is almost always HR leadership AI capability and the courage to redesign roles — not the technology.
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q31.</span> How well-positioned is your function to lead the enterprise-wide AI workforce transition — capability building, role redesign, productivity expectations and change?</div>
+            <div class="question-hint">Whether HR leads or follows on AI-driven workforce change is one of the most consequential strategic positions your function will take this decade.</div>
+            <div class="likert-container">
+              <div class="likert-labels">
+                <div class="likert-label-text">Not at all — HR is reactive, IT or business leading</div>
+                <div class="likert-label-text">Weakly — supporting role only, no clear voice</div>
+                <div class="likert-label-text">Partially — HR present but not driving</div>
+                <div class="likert-label-text">Well — HR is genuinely co-leading the AI agenda</div>
+                <div class="likert-label-text">Excellent — HR is the architect of AI-enabled workforce</div>
+              </div>
+              <div class="likert-options">
+                <div class="likert-option"><input type="radio" name="q24_cpo" id="q24_cpo_1" value="1"><label for="q24_cpo_1">1</label></div>
+                <div class="likert-option"><input type="radio" name="q24_cpo" id="q24_cpo_2" value="2"><label for="q24_cpo_2">2</label></div>
+                <div class="likert-option"><input type="radio" name="q24_cpo" id="q24_cpo_3" value="3"><label for="q24_cpo_3">3</label></div>
+                <div class="likert-option"><input type="radio" name="q24_cpo" id="q24_cpo_4" value="4"><label for="q24_cpo_4">4</label></div>
+                <div class="likert-option"><input type="radio" name="q24_cpo" id="q24_cpo_5" value="5"><label for="q24_cpo_5">5</label></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q32.</span> Where in your people function is AI most under-leveraged today — and what would unlocking it be worth in capacity, capability or commercial terms?</div>
+            <div class="question-hint">Be specific: time-to-hire, quality of hire, HRBP capacity, manager capability, employee experience, retention, succession, workforce planning. Where is the biggest people prize?</div>
+            <textarea name="q25_cpo_text" id="q25_cpo_text" placeholder="e.g. Our HRBPs are still consumed by transactional case work — AI could realistically release 30% of their week back into strategic partnering. Talent acquisition cycle times are uncompetitive. Manager capability is uneven and AI-enabled coaching at scale could transform that. We need to lead this, not follow IT..."></textarea>
+          </div>
+
+        </div>
+
+        <!-- ── L&D / Talent Director ── -->
+        <div class="role-section" id="ldQuestions">
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q30.</span> How effectively is AI being used to deliver measurable behaviour change — not just learning delivery — across your leadership and talent populations?</div>
+            <div class="question-hint">The shift from training delivery to behavioural impact is the central L&amp;D challenge of this decade. AI is the lever that finally makes it possible at scale.</div>
+            <div class="likert-container">
+              <div class="likert-labels">
+                <div class="likert-label-text">Not at all — still measuring activity, not behaviour</div>
+                <div class="likert-label-text">Limited — pilots only, no embedded approach</div>
+                <div class="likert-label-text">Mixed — some signals, weak measurement discipline</div>
+                <div class="likert-label-text">Strong — clear behavioural and performance lift evidenced</div>
+                <div class="likert-label-text">Transformational — AI-enabled L&amp;D drives commercial KPIs</div>
+              </div>
+              <div class="likert-options">
+                <div class="likert-option"><input type="radio" name="q23_ld" id="q23_ld_1" value="1"><label for="q23_ld_1">1</label></div>
+                <div class="likert-option"><input type="radio" name="q23_ld" id="q23_ld_2" value="2"><label for="q23_ld_2">2</label></div>
+                <div class="likert-option"><input type="radio" name="q23_ld" id="q23_ld_3" value="3"><label for="q23_ld_3">3</label></div>
+                <div class="likert-option"><input type="radio" name="q23_ld" id="q23_ld_4" value="4"><label for="q23_ld_4">4</label></div>
+                <div class="likert-option"><input type="radio" name="q23_ld" id="q23_ld_5" value="5"><label for="q23_ld_5">5</label></div>
+              </div>
+            </div>
+            <div class="insight-box visible">
+              <strong>L&amp;D benchmark:</strong> The leading L&amp;D functions are using AI to deliver personalised, in-the-flow-of-work development at a fraction of historical cost — and finally proving behavioural and commercial impact. The bottleneck is rarely budget. It is L&amp;D leadership AI capability, the courage to retire programmes that don't move the needle, and a credible new operating model.
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q31.</span> How well is AI enabling personalised, scalable leadership development — coaching at scale, manager capability, just-in-time enablement?</div>
+            <div class="question-hint">Generic e-learning at scale is no longer the brief. Personalised, role-relevant, behavioural development at scale is — and AI is the enabler.</div>
+            <div class="likert-container">
+              <div class="likert-labels">
+                <div class="likert-label-text">Not at all — still cohort-based, generic content</div>
+                <div class="likert-label-text">Weakly — minor personalisation, no scale</div>
+                <div class="likert-label-text">Partially — pilots showing promise, not embedded</div>
+                <div class="likert-label-text">Well — personalisation at meaningful scale</div>
+                <div class="likert-label-text">Excellent — every leader has a tailored development pathway</div>
+              </div>
+              <div class="likert-options">
+                <div class="likert-option"><input type="radio" name="q24_ld" id="q24_ld_1" value="1"><label for="q24_ld_1">1</label></div>
+                <div class="likert-option"><input type="radio" name="q24_ld" id="q24_ld_2" value="2"><label for="q24_ld_2">2</label></div>
+                <div class="likert-option"><input type="radio" name="q24_ld" id="q24_ld_3" value="3"><label for="q24_ld_3">3</label></div>
+                <div class="likert-option"><input type="radio" name="q24_ld" id="q24_ld_4" value="4"><label for="q24_ld_4">4</label></div>
+                <div class="likert-option"><input type="radio" name="q24_ld" id="q24_ld_5" value="5"><label for="q24_ld_5">5</label></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q32.</span> Where in your L&amp;D and talent agenda is AI most under-leveraged today — and what would unlocking it mean for leadership capability, culture and commercial impact?</div>
+            <div class="question-hint">Be specific: programme ROI, scale of personalisation, manager capability, leadership pipeline, time-to-productivity, behaviour change measurement. Where is the highest-value gap?</div>
+            <textarea name="q25_ld_text" id="q25_ld_text" placeholder="e.g. Our leadership programmes still rely on workshop delivery with weak transfer-to-work. AI-enabled, role-specific coaching applied between sessions could transform behaviour change rates. We&#39;re sitting on rich performance data we don&#39;t use. The board want to see L&amp;D directly contribute to commercial KPIs and AI is the route..."></textarea>
+          </div>
+
+        </div>
+
+        <!-- ── COO / Transformation ── -->
+        <div class="role-section" id="cooQuestions">
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q30.</span> How effectively is AI being used to redesign core operating processes — not just automate existing ones?</div>
+            <div class="question-hint">The opportunity is process re-architecture, not faster horse-and-cart. Where is AI driving genuine operating model change?</div>
+            <div class="likert-container">
+              <div class="likert-labels">
+                <div class="likert-label-text">Not at all — automating yesterday's processes only</div>
+                <div class="likert-label-text">Limited — efficiency gains, no model change</div>
+                <div class="likert-label-text">Mixed — pockets of redesign, not systemic</div>
+                <div class="likert-label-text">Strong — material operating model improvements</div>
+                <div class="likert-label-text">Transformational — re-architecting how the business runs</div>
+              </div>
+              <div class="likert-options">
+                <div class="likert-option"><input type="radio" name="q23_coo" id="q23_coo_1" value="1"><label for="q23_coo_1">1</label></div>
+                <div class="likert-option"><input type="radio" name="q23_coo" id="q23_coo_2" value="2"><label for="q23_coo_2">2</label></div>
+                <div class="likert-option"><input type="radio" name="q23_coo" id="q23_coo_3" value="3"><label for="q23_coo_3">3</label></div>
+                <div class="likert-option"><input type="radio" name="q23_coo" id="q23_coo_4" value="4"><label for="q23_coo_4">4</label></div>
+                <div class="likert-option"><input type="radio" name="q23_coo" id="q23_coo_5" value="5"><label for="q23_coo_5">5</label></div>
+              </div>
+            </div>
+            <div class="insight-box visible">
+              <strong>Transformation benchmark:</strong> The COOs and Transformation leaders pulling ahead are using AI not to make existing processes faster — but to dismantle and rebuild them with a fundamentally different cost-to-serve and capability profile. The constraint is rarely the technology; it is leadership team AI fluency and operating rhythm.
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q31.</span> How well is your senior leadership team aligned and capable enough to actually deliver an AI-enabled transformation — not just sponsor it?</div>
+            <div class="question-hint">Most transformations stall at the leadership behaviour layer. Where does your top team genuinely sit on AI capability and conviction?</div>
+            <div class="likert-container">
+              <div class="likert-labels">
+                <div class="likert-label-text">Not at all — leaders sponsor but don't lead</div>
+                <div class="likert-label-text">Weakly — uneven across the team</div>
+                <div class="likert-label-text">Partially — sufficient in pockets only</div>
+                <div class="likert-label-text">Well — top team genuinely capable and aligned</div>
+                <div class="likert-label-text">Excellent — leadership is the engine of the transformation</div>
+              </div>
+              <div class="likert-options">
+                <div class="likert-option"><input type="radio" name="q24_coo" id="q24_coo_1" value="1"><label for="q24_coo_1">1</label></div>
+                <div class="likert-option"><input type="radio" name="q24_coo" id="q24_coo_2" value="2"><label for="q24_coo_2">2</label></div>
+                <div class="likert-option"><input type="radio" name="q24_coo" id="q24_coo_3" value="3"><label for="q24_coo_3">3</label></div>
+                <div class="likert-option"><input type="radio" name="q24_coo" id="q24_coo_4" value="4"><label for="q24_coo_4">4</label></div>
+                <div class="likert-option"><input type="radio" name="q24_coo" id="q24_coo_5" value="5"><label for="q24_coo_5">5</label></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-label"><span class="q-num">Q32.</span> Where in your operating model is AI most under-leveraged today — and what would unlocking it be worth in productivity, cost-to-serve or growth terms?</div>
+            <div class="question-hint">Be specific: cycle times, cost-to-serve, capacity, decision speed, customer experience, margin. Where is the biggest commercial prize?</div>
+            <textarea name="q25_coo_text" id="q25_coo_text" placeholder="e.g. Our middle-office processes are still heavily manual — AI-enabled redesign could realistically take 25% out of cost-to-serve. Decision cycles are too slow at the ExCo and AI-augmented decision support could compress them. Our top 50 leaders are not yet operating with the AI fluency this transformation needs..."></textarea>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SUBMIT ── -->
+    <div class="card">
+      <div class="card-body">
+        <div class="submit-section">
+          <div style="margin-bottom:20px; padding:22px 24px; background:var(--teal-muted); border:1px solid var(--teal-border); border-radius:10px; text-align:left;">
+            <div style="font-size:15px; font-weight:700; color:var(--navy); margin-bottom:10px;">What happens next</div>
+            <div style="font-size:13px; color:var(--grey-dark); line-height:1.75;">
+              <p style="margin-bottom:12px;">Your responses are now with Jonathan Streeton at Katalyst Transform.</p>
+              <p style="margin-bottom:12px;">Within 10–14 working days you will receive your AI Fluency Report — personally reviewed and signed off by Jonathan. It is built around your scored capability profile, the commercial priorities you've described, and your stated learning and leadership preferences.</p>
+              <p style="margin-bottom:12px;">The report works at three levels. <strong style="color:var(--navy);">For you personally</strong> — where you sit on the AI fluency curve relative to your peers, and the specific shifts that would most increase your own leadership capacity, decision quality and effectiveness. <strong style="color:var(--navy);">For your team or function</strong> — where AI capability is most likely costing you in performance, productivity or capacity today. <strong style="color:var(--navy);">For your organisation</strong> — your AI Activation Band, the three highest-leverage areas to act on, and the practical implications for your role.</p>
+              <p style="margin-bottom:12px;">Most senior leaders find one or two findings genuinely surprising. If you'd like to talk any of them through with Jonathan once you've read the report, simply reply to the email — no follow-up sequence, no sales process.</p>
+              <p style="margin-bottom:0; font-size:12px; color:var(--grey-mid);">All responses are held confidentially under GDPR legitimate-interest basis for B2B professional engagement.</p>
+            </div>
+          </div>
+          <button type="button" class="submit-btn" onclick="submitForm()">
+            <span class="submit-icon">→</span>
+            Submit my AI Fluency responses
+          </button>
+          <div class="submit-note">
+            Your responses will open in your email client, pre-addressed and ready to send.<br>
+            <a href="mailto:amelia@katalysttransformglobal.info">amelia@katalysttransformglobal.info</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </form>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div style="margin-bottom:12px;">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgODAiIHdpZHRoPSIyODAiIGhlaWdodD0iODAiPgogIDwhLS0gS2F0YWx5c3Qgd29yZG1hcmsgLS0+CiAgPHRleHQgeD0iMCIgeT0iNDgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIgogICAgICAgIGZvbnQtc2l6ZT0iNDIiIGZpbGw9IiMxQTZEQjUiIGxldHRlci1zcGFjaW5nPSItMC41Ij5LYXRhbHlzdDwvdGV4dD4KCiAgPCEtLSBTdGFyYnVyc3QgLyBzcGFyayBtYXJrIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzNiwgMTQpIj4KICAgIDwhLS0gTG9uZyBob3Jpem9udGFsIHJheSAtLT4KICAgIDxsaW5lIHgxPSItMTgiIHkxPSIwIiB4Mj0iMTgiIHkyPSIwIiBzdHJva2U9IiMxQTZEQjUiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgICA8IS0tIExvbmcgdmVydGljYWwgcmF5IC0tPgogICAgPGxpbmUgeDE9IjAiIHkxPSItMTgiIHgyPSIwIiB5Mj0iMTgiIHN0cm9rZT0iIzFBNkRCNSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICAgIDwhLS0gRGlhZ29uYWwgcmF5cyAtLT4KICAgIDxsaW5lIHgxPSItMTIiIHkxPSItMTIiIHgyPSIxMiIgeTI9IjEyIiBzdHJva2U9IiMxQTZEQjUiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8bGluZSB4MT0iMTIiIHkxPSItMTIiIHgyPSItMTIiIHkyPSIxMiIgc3Ryb2tlPSIjMUE2REI1IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPCEtLSBTaG9ydCBpbnRlcm1lZGlhdGUgcmF5cyAtLT4KICAgIDxsaW5lIHgxPSItNiIgeTE9Ii0xNiIgeDI9IjYiIHkyPSIxNiIgc3Ryb2tlPSIjNkNBOEQ4IiBzdHJva2Utd2lkdGg9IjAuOCIvPgogICAgPGxpbmUgeDE9IjYiIHkxPSItMTYiIHgyPSItNiIgeTI9IjE2IiBzdHJva2U9IiM2Q0E4RDgiIHN0cm9rZS13aWR0aD0iMC44Ii8+CiAgICA8bGluZSB4MT0iLTE2IiB5MT0iLTYiIHgyPSIxNiIgeTI9IjYiIHN0cm9rZT0iIzZDQThEOCIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4KICAgIDxsaW5lIHgxPSItMTYiIHkxPSI2IiB4Mj0iMTYiIHkyPSItNiIgc3Ryb2tlPSIjNkNBOEQ4IiBzdHJva2Utd2lkdGg9IjAuOCIvPgogICAgPCEtLSBDZW50cmUgZG90IC0tPgogICAgPGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjIuMiIgZmlsbD0iIzFBNkRCNSIvPgogIDwvZz4KCiAgPCEtLSBUaGluIHNlcGFyYXRvciBsaW5lIC0tPgogIDxsaW5lIHgxPSIwIiB5MT0iNTYiIHgyPSIyNTgiIHkyPSI1NiIgc3Ryb2tlPSIjQjBCRUM1IiBzdHJva2Utd2lkdGg9IjAuOCIvPgoKICA8IS0tIFZpc2lvbiB0byBBY3Rpb24gdGFnbGluZSAtLT4KICA8dGV4dCB4PSIxIiB5PSI3MiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI0MDAiCiAgICAgICAgZm9udC1zaXplPSIxNCIgZmlsbD0iIzZCODA5OSIgbGV0dGVyLXNwYWNpbmc9IjEuMiI+VmlzaW9uIHRvIEFjdGlvbjwvdGV4dD4KPC9zdmc+Cg==" alt="Katalyst Transform" style="height:36px; opacity:0.85; filter: brightness(0) invert(1);">
+  </div>
+  <div class="footer-brand">Katalyst Transform · ACTIVATE</div>
+  <div class="footer-text">
+    Katalyst AI Fluency Questionnaire · Katalyst Transform Pre-Session Diagnostic · v6.1<br>
+    Strictly confidential. Data processed under GDPR legitimate interest basis for B2B professional engagement.<br>
+    Questions? <a href="mailto:amelia@katalysttransformglobal.info">amelia@katalysttransformglobal.info</a>
+  </div>
+</footer>
+
+<script>
+  // ═════════════════════════════════════════════════════════════
+  // GBV CONFIGURATION — Update these values during hosting setup
+  // ═════════════════════════════════════════════════════════════
+  //
+  // SUBMISSION_EMAIL: The destination address that receives questionnaire submissions.
+  //   GBV: replace with your campaign intake address before hosting.
+  //   Example: 'katalyst-diagnostic@gbv-campaign-domain.com'
+  //   The questionnaire will open the user's email client pre-addressed to this.
+  //
+  // WEBHOOK_URL: Optional automated submission endpoint (Phase 2).
+  //   Leave as 'YOUR_WEBHOOK_URL_HERE' for Campaign 1 launch (mailto only).
+  //   For Phase 2, replace with the production webhook endpoint to enable
+  //   structured data capture without the email client step.
+  //
+  // ═════════════════════════════════════════════════════════════
+
+  // ── Configuration ──
+  const SUBMISSION_EMAIL = 'amelia@katalysttransformglobal.info';
+  const WEBHOOK_URL = 'YOUR_WEBHOOK_URL_HERE'; // Replace with reporting programme endpoint
+
+  // ── Progress tracking ──
+  const TOTAL_LIKERT = 18; // Q1-Q3, Q5-Q11, Q13-Q14, Q16-Q18, Q20-Q21
+
+  function updateProgress() {
+    let answered = 0;
+    const likertNames = ['q1','q2','q5','q6','q9','q10','q11','q13','q14','q16','q17','q18','q20','q21'];
+    likertNames.forEach(name => {
+      if (document.querySelector('input[name="' + name + '"]:checked')) answered++;
+    });
+    const pct = Math.round((answered / TOTAL_LIKERT) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = pct + '% complete';
+  }
+
+  // Attach listeners
+  document.addEventListener('change', function(e) {
+    if (e.target.type === 'radio') {
+      updateProgress();
+      showInsights(e.target.name, e.target.value);
+    }
+  });
+
+  // ── Insight triggers ──
+  function showInsights(name, value) {
+    const v = parseInt(value);
+    if (name === 'q1' && v >= 3) { document.getElementById('q1insight').classList.add('visible'); }
+    if (name === 'q1' && v < 3) { document.getElementById('q1insight').classList.remove('visible'); }
+    if (name === 'q6' && v <= 3) { document.getElementById('q6insight').classList.add('visible'); }
+    if (name === 'q6' && v > 3) { document.getElementById('q6insight').classList.remove('visible'); }
+    if (name === 'q10' && v <= 3) { document.getElementById('q10insight').classList.add('visible'); }
+    if (name === 'q10' && v > 3) { document.getElementById('q10insight').classList.remove('visible'); }
+    if (name === 'q14' && v <= 3) { document.getElementById('q14insight').classList.add('visible'); }
+    if (name === 'q14' && v > 3) { document.getElementById('q14insight').classList.remove('visible'); }
+    if (name === 'q21' && v <= 3) { document.getElementById('q21insight').classList.add('visible'); }
+    if (name === 'q21' && v > 3) { document.getElementById('q21insight').classList.remove('visible'); }
+  }
+
+  // ── Role change ──
+  function handleRoleChange(role) {
+    // Hide all function blocks
+    const allBlocks = ['ccoQuestions','cmoQuestions','cpoQuestions','ldQuestions','cooQuestions'];
+    allBlocks.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('active');
+    });
+
+    const ceoLensBlock = document.getElementById('ceoLensBlock');
+    const ceoLensSelect = document.getElementById('ceoLens');
+    const functionSection = document.getElementById('functionSection');
+
+    // Reset CEO lens whenever role changes
+    if (ceoLensSelect) ceoLensSelect.value = '';
+    if (ceoLensBlock) ceoLensBlock.classList.remove('active');
+
+    // Map functional roles to function block + section title
+    const roleMap = {
+      CCO: { block: 'ccoQuestions', title: 'AI Leverage in Your Commercial Function', subtitle: 'Where AI capability translates directly into pipeline, conversion and revenue performance' },
+      CMO: { block: 'cmoQuestions', title: 'AI Leverage in Your Marketing Function', subtitle: 'Where AI capability translates directly into growth, efficiency and commercial impact' },
+      CPO: { block: 'cpoQuestions', title: 'AI Leverage in Your People Function', subtitle: 'Where AI capability translates directly into capacity, capability and workforce performance' },
+      LD:  { block: 'ldQuestions', title: 'AI Leverage in Your L&D and Talent Agenda', subtitle: 'Where AI capability translates directly into behaviour change, leadership capability and commercial impact' },
+      COO: { block: 'cooQuestions', title: 'AI Leverage in Your Operating Model', subtitle: 'Where AI capability translates directly into productivity, cost-to-serve and transformation outcomes' }
+    };
+
+    const cfg = roleMap[role];
+
+    if (cfg) {
+      // Functional director — show their function-specific section
+      functionSection.classList.add('active');
+      document.getElementById(cfg.block).classList.add('active');
+      document.getElementById('functionTitle').textContent = cfg.title;
+      document.getElementById('functionSubtitle').textContent = cfg.subtitle;
+    } else if (role === 'CEO') {
+      // CEO — show the optional functional lens prompt; section 7 stays hidden until they pick a lens
+      if (ceoLensBlock) ceoLensBlock.classList.add('active');
+      functionSection.classList.remove('active');
+    } else {
+      // CFO, CAIO, Other, or empty — no function section, no lens prompt
+      functionSection.classList.remove('active');
+    }
+  }
+
+  // ── CEO lens change ──
+  function handleCeoLensChange(lens) {
+    const allBlocks = ['ccoQuestions','cmoQuestions','cpoQuestions','ldQuestions','cooQuestions'];
+    allBlocks.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('active');
+    });
+
+    const functionSection = document.getElementById('functionSection');
+
+    const lensMap = {
+      CCO: { block: 'ccoQuestions', title: 'CEO Lens — Commercial / Sales', subtitle: 'Your selected functional priority for AI-enabled performance' },
+      CMO: { block: 'cmoQuestions', title: 'CEO Lens — Marketing / Brand', subtitle: 'Your selected functional priority for AI-enabled performance' },
+      CPO: { block: 'cpoQuestions', title: 'CEO Lens — People / HR', subtitle: 'Your selected functional priority for AI-enabled performance' },
+      LD:  { block: 'ldQuestions', title: 'CEO Lens — L&D / Talent', subtitle: 'Your selected functional priority for AI-enabled performance' },
+      COO: { block: 'cooQuestions', title: 'CEO Lens — Operating Model / Transformation', subtitle: 'Your selected functional priority for AI-enabled performance' }
+    };
+
+    const cfg = lensMap[lens];
+    if (cfg) {
+      functionSection.classList.add('active');
+      document.getElementById(cfg.block).classList.add('active');
+      document.getElementById('functionTitle').textContent = cfg.title;
+      document.getElementById('functionSubtitle').textContent = cfg.subtitle;
+    } else {
+      functionSection.classList.remove('active');
+    }
+  }
+
+  // ── Score calculation ──
+  function getLikertValue(name) {
+    const el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? parseInt(el.value) : null;
+  }
+
+  function getLikertLabel(name) {
+    const labels = {
+      q1: ['Less than 20%','About a third','About half','More than half','Over 60%'],
+      q2: ['Very limited — constantly reactive','Stretched — rarely proactive','Mixed — depends on the week','Good — mostly proactive','Strong — regularly ahead of the agenda'],
+      q5: ['Not deployed','Patchy — a few pockets','Moderate — several teams','Broad — most teams','Deep — AI is central to operations'],
+      q6: ['Very low — leaders rarely use AI','Low — sporadic experimentation','Mixed — varies significantly','Good — most leaders use tools regularly','Excellent — high adoption and quality'],
+      q9: ['Not confident','Some confidence — occasional use','Moderate — could do much more','Confident — use AI well most of the time','Highly confident — transforming how I lead'],
+      q9c: ['Minimal — rarely use AI tools','Light — occasional chatbot use','Regular — weekly use for drafting and research','Embedded — integrated into daily leadership','Advanced — multiple tools, custom workflows, agents or coding'],
+      q9e: ['None — entirely self-taught','Generic — basic awareness only','Some — tool training, not leadership-focused','Good — structured AI for leaders, not role-specific','Strong — personalised, role-specific AI development'],
+      q10: ['Very low — limited practical fluency','Low — awareness without application','Mixed — big variation across team','Good — reasonable working fluency','High — team is genuinely AI-enabled'],
+      q11: ['Not at all — decisions as before','Minimally — occasional AI input','Somewhat — inconsistently','Noticeably — faster, better-informed decisions','Significantly — AI embedded in how we decide'],
+      q13: ['Nothing formal in place','Early stage — initial steps only','Developing — not systematic','Active — structured programmes running','Comprehensive — scaled and embedded'],
+      q14: ['Very dissatisfied — poor ROI','Dissatisfied — well below expectation','Neutral — hard to measure impact','Satisfied — reasonable results','Very satisfied — clear commercial impact'],
+      q16: ['Not at all — no measurement','Minimally — track usage not outcomes','Partially — some areas measured','Reasonably well — meaningful metrics','Very clearly — ROI tracked and improving'],
+      q17: ['Cannot — no line of sight to outcomes','Weak — some correlation','Partial — impact in some areas','Good — clear impact in priority areas','Strong — AI impact embedded in performance tracking'],
+      q18: ['Not aligned — significant divergence','Low alignment — no shared conviction','Partial — agreement in principle','Good — broadly aligned on direction','Strongly aligned — shared vision and commitment'],
+      q20: ['Not embedded — still an IT initiative','Surface level — awareness only','Emerging — pockets of excellence','Developing — becoming part of culture','Embedded — AI performance is a cultural norm'],
+      q21: ['Not at all — leadership not modelling','Weakly — lip service only','Partially — some leaders model','Well — most leaders actively model','Excellently — leadership visibly leads and coaches'],
+      q21_board: ['Absent — AI rarely at board level','Surface — occasional updates only','Developing — periodic discussion, gaps','Good — regular substantive engagement','Excellent — integral to board strategy and risk'],
+
+      // Function-specific Likerts
+      q23_cco: ['Not at all','Limited','Mixed','Strong','Transformational'],
+      q24_cco: ['Not at all','Basic','Developing','Strong','Excellent'],
+      q23_cmo: ['Not at all','Limited','Mixed','Strong','Transformational'],
+      q24_cmo: ['Not at all','Basic','Developing','Strong','Excellent'],
+      q23_cpo: ['Not at all','Limited','Mixed','Strong','Transformational'],
+      q24_cpo: ['Not at all','Weakly','Partially','Well','Excellent'],
+      q23_ld:  ['Not at all','Limited','Mixed','Strong','Transformational'],
+      q24_ld:  ['Not at all','Weakly','Partially','Well','Excellent'],
+      q23_coo: ['Not at all','Limited','Mixed','Strong','Transformational'],
+      q24_coo: ['Not at all','Weakly','Partially','Well','Excellent']
+    };
+    const v = getLikertValue(name);
+    if (!v) return 'Not answered';
+    return labels[name] ? labels[name][v-1] : v.toString();
+  }
+
+  // ── VAK / LS9 capture helpers ──
+  function getVakResult() {
+    const v1 = document.querySelector('input[name="vak1"]:checked');
+    const v2 = document.querySelector('input[name="vak2"]:checked');
+    const v3 = document.querySelector('input[name="vak3"]:checked');
+    const tally = { V: 0, A: 0, K: 0 };
+    [v1, v2, v3].forEach(el => { if (el) tally[el.value]++; });
+    let dominant = '';
+    let maxCount = 0;
+    let tied = false;
+    for (const [k, v] of Object.entries(tally)) {
+      if (v > maxCount) { maxCount = v; dominant = k; tied = false; }
+      else if (v === maxCount && v > 0) { tied = true; }
+    }
+    const labels = { V: 'Visual', A: 'Auditory', K: 'Kinaesthetic' };
+    return {
+      tally,
+      dominant: dominant || 'Not answered',
+      dominantLabel: labels[dominant] || 'Not answered',
+      tied,
+      answered: (v1 ? 1 : 0) + (v2 ? 1 : 0) + (v3 ? 1 : 0)
+    };
+  }
+
+  function getLs9Result() {
+    const el = document.querySelector('input[name="ls9"]:checked');
+    if (!el) return { code: null, label: 'Not answered' };
+    const labels = {
+      A: 'Direct Engager — debates in the moment',
+      B: 'Reflective Processor — needs space before responding',
+      C: 'Evidence-Seeker — updates view when logic is compelling',
+      D: 'Big-Picture Redirector — steps back from specific challenge'
+    };
+    return { code: el.value, label: labels[el.value] || el.value };
+  }
+
+  // ── Calculate section scores ──
+  function calculateScores() {
+    const sections = {
+      'Capacity & Time': ['q1','q2'],
+      'AI Tool Integration': ['q5','q6'],
+      'Personal AI Mastery, Team Fluency & Decision Quality': ['q9','q9c','q9e','q10','q11'],
+      'AI Enablement Programmes': ['q13','q14'],
+      'Measurement & ROI': ['q16','q17','q18'],
+      'Board, Trust & Governance': ['q21_board'],
+      'Cultural Embedding': ['q20','q21']
+    };
+
+    // Add function-specific section based on role (or CEO lens selection)
+    const role = document.getElementById('roleSelect').value;
+    const ceoLens = document.getElementById('ceoLens') ? document.getElementById('ceoLens').value : '';
+    const effectiveLens = (role === 'CEO' && ceoLens) ? ceoLens : role;
+
+    const functionMap = {
+      CCO: { name: 'Commercial / Sales Function', qs: ['q23_cco','q24_cco'] },
+      CMO: { name: 'Marketing Function', qs: ['q23_cmo','q24_cmo'] },
+      CPO: { name: 'People Function', qs: ['q23_cpo','q24_cpo'] },
+      LD:  { name: 'L&D / Talent Function', qs: ['q23_ld','q24_ld'] },
+      COO: { name: 'Operating Model / Transformation', qs: ['q23_coo','q24_coo'] }
+    };
+    if (functionMap[effectiveLens]) {
+      const sectionLabel = (role === 'CEO')
+        ? functionMap[effectiveLens].name + ' (CEO lens)'
+        : functionMap[effectiveLens].name;
+      sections[sectionLabel] = functionMap[effectiveLens].qs;
+    }
+
+    const results = {};
+    let totalScore = 0;
+    let totalAnswered = 0;
+
+    for (const [section, qs] of Object.entries(sections)) {
+      let sectionTotal = 0;
+      let sectionAnswered = 0;
+      qs.forEach(q => {
+        const v = getLikertValue(q);
+        if (v !== null) {
+          sectionTotal += v;
+          sectionAnswered++;
+          totalScore += v;
+          totalAnswered++;
+        }
+      });
+      const avg = sectionAnswered > 0 ? (sectionTotal / (sectionAnswered * 5) * 100).toFixed(0) : 'N/A';
+      results[section] = { score: sectionTotal, maxScore: sectionAnswered * 5, avg, answered: sectionAnswered };
+    }
+
+    // ── Three-Mode Breakdown: Personal / Team / Organisation ──
+    // Each Likert question is mapped to its primary mode of insight.
+    // Functional Likerts (q23_*, q24_*) are mode-tagged based on their content focus.
+    const modes = {
+      'Personal':     ['q1','q9','q9c','q9e'],
+      'Team':         ['q2','q6','q10','q18','q21'],
+      'Organisation': ['q5','q11','q13','q14','q16','q17','q20','q21_board']
+    };
+
+    // Function questions extend the relevant mode based on their commercial focus
+    const functionModeMap = {
+      CCO: { Team: ['q23_cco','q24_cco'] },        // sales productivity & account intelligence — team performance
+      CMO: { Team: ['q23_cmo','q24_cmo'] },        // marketing production & ROI — team/function performance
+      CPO: { Organisation: ['q23_cpo','q24_cpo'] }, // HR enterprise transition — organisation
+      LD:  { Organisation: ['q23_ld','q24_ld'] },   // L&D scale & behaviour change — organisation
+      COO: { Organisation: ['q23_coo','q24_coo'] }  // operating model redesign — organisation
+    };
+    if (functionModeMap[effectiveLens]) {
+      for (const [mode, qs] of Object.entries(functionModeMap[effectiveLens])) {
+        modes[mode] = modes[mode].concat(qs);
+      }
+    }
+
+    const modeResults = {};
+    for (const [mode, qs] of Object.entries(modes)) {
+      let mTotal = 0;
+      let mAnswered = 0;
+      qs.forEach(q => {
+        const v = getLikertValue(q);
+        if (v !== null) {
+          mTotal += v;
+          mAnswered++;
+        }
+      });
+      const mAvg = mAnswered > 0 ? (mTotal / (mAnswered * 5) * 100).toFixed(0) : 'N/A';
+      let mBand = 'AI-Aware';
+      if (mAvg !== 'N/A') {
+        const pct = parseInt(mAvg);
+        if (pct >= 68) mBand = 'AI-Enabled';
+        else if (pct >= 40) mBand = 'AI-Developing';
+      }
+      modeResults[mode] = { score: mTotal, maxScore: mAnswered * 5, avg: mAvg, band: mBand, answered: mAnswered };
+    }
+
+    const overallAvg = totalAnswered > 0 ? (totalScore / (totalAnswered * 5) * 100).toFixed(0) : 'N/A';
+
+    // Band classification — three bands aligned with Katalyst AI Fluency Report
+    // AI-Aware (lower) | AI-Developing (mid) | AI-Enabled (upper)
+    let band = 'AI-Aware';
+    if (overallAvg !== 'N/A') {
+      const pct = parseInt(overallAvg);
+      if (pct >= 68) band = 'AI-Enabled';
+      else if (pct >= 40) band = 'AI-Developing';
+      else band = 'AI-Aware';
+    }
+
+    return { sections: results, modes: modeResults, overallAvg, band, totalScore, totalAnswered };
+  }
+
+  // ── Build email payload ──
+  function buildEmailBody() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const org = document.getElementById('organisation').value.trim();
+    const role = document.getElementById('roleSelect').value;
+    const ceoLens = document.getElementById('ceoLens') ? document.getElementById('ceoLens').value : '';
+    const orgSize = document.getElementById('orgSize').value;
+    const sector = document.getElementById('sector').value;
+
+    const scores = calculateScores();
+    const timestamp = new Date().toLocaleString('en-GB', { timeZone: 'Europe/London' });
+
+    const q4 = document.getElementById('q4_text').value.trim() || '[Not provided]';
+    const q9b = document.getElementById('q9b_text') ? (document.getElementById('q9b_text').value.trim() || '[Not provided]') : '[Not provided]';
+    const q9d = document.getElementById('q9d_text') ? (document.getElementById('q9d_text').value.trim() || '[Not provided]') : '[Not provided]';
+    const q12 = document.getElementById('q12_text').value.trim() || '[Not provided]';
+    const q15 = document.getElementById('q15_text').value.trim() || '[Not provided]';
+    const q19 = document.getElementById('q19_text').value.trim() || '[Not provided]';
+    const q22 = document.getElementById('q22_text').value.trim() || '[Not provided]';
+    const q21b = document.getElementById('q21b_text') ? (document.getElementById('q21b_text').value.trim() || '[Not provided]') : '[Not provided]';
+
+    let body = '';
+    body += '==========================================================\n';
+    body += 'KATALYST TRANSFORM — KATALYST AI FLUENCY QUESTIONNAIRE\n';
+    body += ' Pre-Session Diagnostic Results\n';
+    body += '==========================================================\n\n';
+
+    body += '--- RESPONDENT DETAILS ---\n';
+    body += 'Name: ' + firstName + ' ' + lastName + '\n';
+    body += 'Email: ' + email + '\n';
+    body += 'Organisation: ' + org + '\n';
+    body += 'Role: ' + role + '\n';
+    if (role === 'CEO' && ceoLens) {
+      body += 'CEO functional lens (chosen): ' + ceoLens + '\n';
+    } else if (role === 'CEO') {
+      body += 'CEO functional lens (chosen): None — organisation-wide view only\n';
+    }
+    body += 'Organisation size: ' + orgSize + '\n';
+    body += 'Sector: ' + sector + '\n';
+    body += 'Submitted: ' + timestamp + '\n\n';
+
+    body += '--- OVERALL RESULT ---\n';
+    body += 'Overall AI Fluency Score: ' + scores.overallAvg + '% (' + scores.totalScore + '/' + (scores.totalAnswered * 5) + ')\n';
+    body += 'AI Fluency Band: ' + scores.band + '\n';
+    body += 'Questions answered: ' + scores.totalAnswered + ' Likert + reflective open responses\n\n';
+
+    body += '--- THREE-MODE BREAKDOWN: PERSONAL / TEAM / ORGANISATION ---\n';
+    if (scores.modes) {
+      for (const [mode, data] of Object.entries(scores.modes)) {
+        body += mode + ': ' + data.avg + '% (' + data.score + '/' + data.maxScore + ') — ' + data.band + '\n';
+      }
+    }
+    body += '\n';
+
+    body += '--- SECTION SCORES ---\n';
+    for (const [section, data] of Object.entries(scores.sections)) {
+      body += section + ': ' + data.score + '/' + data.maxScore + ' (' + data.avg + '%)\n';
+    }
+    body += '\n';
+
+    body += '--- SECTION 1: LEADERSHIP CAPACITY & TIME PRESSURE ---\n';
+    body += 'Q1 [Low-value task consumption]: ' + getLikertLabel('q1') + ' (' + (getLikertValue('q1') || 'N/A') + '/5)\n';
+    body += 'Q2 [Leadership team / function capacity for priorities]: ' + getLikertLabel('q2') + ' (' + (getLikertValue('q2') || 'N/A') + '/5)\n';
+    body += 'Q3 [Biggest personal capacity drain - open]:\n' + q4 + '\n\n';
+
+    body += '--- SECTION 2: AI TOOL INTEGRATION ---\n';
+    body += 'Q4 [AI tool deployment breadth]: ' + getLikertLabel('q5') + ' (' + (getLikertValue('q5') || 'N/A') + '/5)\n';
+    body += 'Q5 [Team / function AI adoption quality]: ' + getLikertLabel('q6') + ' (' + (getLikertValue('q6') || 'N/A') + '/5)\n\n';
+
+    body += '--- SECTION 3: PERSONAL AI MASTERY, TEAM FLUENCY & DECISION QUALITY ---\n';
+    body += 'Q6 [Personal AI confidence (self-rated)]: ' + getLikertLabel('q9') + ' (' + (getLikertValue('q9') || 'N/A') + '/5)\n';
+    body += 'Q7 [What would change at peak personal AI fluency - open]:\n' + q9b + '\n\n';
+    body += 'Q8 [Depth of personal AI engagement (actual usage)]: ' + getLikertLabel('q9c') + ' (' + (getLikertValue('q9c') || 'N/A') + '/5)\n';
+    body += 'Q9 [Tools used personally and main use cases - open]:\n' + q9d + '\n\n';
+    body += 'Q10 [Formal AI training received (role-relevant)]: ' + getLikertLabel('q9e') + ' (' + (getLikertValue('q9e') || 'N/A') + '/5)\n\n';
+    body += 'Q11 [Team / function AI fluency]: ' + getLikertLabel('q10') + ' (' + (getLikertValue('q10') || 'N/A') + '/5)\n';
+    body += 'Q12 [AI impact on decision-making]: ' + getLikertLabel('q11') + ' (' + (getLikertValue('q11') || 'N/A') + '/5)\n';
+    body += 'Q13 [Biggest AI potential vs delivery gap - open]:\n' + q12 + '\n\n';
+
+    // Self-rating vs actual usage gap (commercially meaningful diagnostic signal)
+    const q9val = getLikertValue('q9');
+    const q9cval = getLikertValue('q9c');
+    if (q9val !== null && q9cval !== null) {
+      const gap = q9val - q9cval;
+      let gapNote = '';
+      if (gap >= 2) gapNote = 'INFLATED self-rating — leader sees themselves as more fluent than their actual usage demonstrates';
+      else if (gap <= -2) gapNote = 'UNDERCONFIDENT — leader uses AI more than they give themselves credit for';
+      else gapNote = 'Self-rating broadly aligned with actual usage';
+      body += '[Self-rating vs usage gap: Q9 - Q9c = ' + gap + '. ' + gapNote + ']\n\n';
+    }
+
+
+    body += '--- SECTION 4: AI ENABLEMENT & PEOPLE DEVELOPMENT ---\n';
+    body += 'Q14 [AI enablement programme maturity]: ' + getLikertLabel('q13') + ' (' + (getLikertValue('q13') || 'N/A') + '/5)\n';
+    body += 'Q15 [Satisfaction with enablement ROI]: ' + getLikertLabel('q14') + ' (' + (getLikertValue('q14') || 'N/A') + '/5)\n';
+    body += 'Q16 [Barriers to ambitious enablement - open]:\n' + q15 + '\n\n';
+
+    body += '--- SECTION 5: MEASUREMENT & FINANCIAL RETURN ---\n';
+    body += 'Q17 [AI investment measurement clarity]: ' + getLikertLabel('q16') + ' (' + (getLikertValue('q16') || 'N/A') + '/5)\n';
+    body += 'Q18 [AI-to-business outcome connection]: ' + getLikertLabel('q17') + ' (' + (getLikertValue('q17') || 'N/A') + '/5)\n';
+    body += 'Q19 [Leadership alignment on AI investment case]: ' + getLikertLabel('q18') + ' (' + (getLikertValue('q18') || 'N/A') + '/5)\n';
+    body += 'Q20 [Estimated cost of AI capability gap - open]:\n' + q19 + '\n\n';
+
+    body += '--- SECTION 6: BOARD, TRUST & GOVERNANCE ---\n';
+    body += 'Q21 [Quality of board-level AI conversation]: ' + getLikertLabel('q21_board') + ' (' + (getLikertValue('q21_board') || 'N/A') + '/5)\n';
+    body += 'Q22 [The AI risk that worries you most - open]:\n' + q21b + '\n\n';
+
+    body += '--- SECTION 7: CULTURE & EMBEDDING ---\n';
+    body += 'Q23 [AI cultural embedding depth]: ' + getLikertLabel('q20') + ' (' + (getLikertValue('q20') || 'N/A') + '/5)\n';
+    body += 'Q24 [Leadership modelling of AI use]: ' + getLikertLabel('q21') + ' (' + (getLikertValue('q21') || 'N/A') + '/5)\n';
+    body += 'Q25 [90-day breakthrough priorities - open]:\n' + q22 + '\n\n';
+
+    body += '--- SECTION 8: HOW YOU ENGAGE AND LEARN ---\n';
+    var vakResult = getVakResult();
+    var ls9Result = getLs9Result();
+    body += 'Q26-28 VAK tally: V=' + vakResult.tally.V + ', A=' + vakResult.tally.A + ', K=' + vakResult.tally.K + '\n';
+    body += 'Dominant VAK preference: ' + vakResult.dominantLabel + (vakResult.tied ? ' (TIED — review qualitative responses)' : '') + '\n';
+    body += 'Q29 LS9 (response to challenge): ' + (ls9Result.code || 'N/A') + ' — ' + ls9Result.label + '\n\n';
+
+    // ── Function-specific section (conditional on role) ──
+    const functionConfig = {
+      CCO: {
+        title: 'COMMERCIAL / SALES FUNCTION',
+        q23Label: 'Q30 [Sales productivity, pipeline, forecast]',
+        q24Label: 'Q31 [Account intelligence & personalised outreach]',
+        q25Label: 'Q32 [Most under-leveraged commercial AI opportunity - open]',
+        q23Key: 'q23_cco', q24Key: 'q24_cco', q25Key: 'q25_cco_text'
+      },
+      CMO: {
+        title: 'MARKETING FUNCTION',
+        q23Label: 'Q30 [Marketing production cycle compression]',
+        q24Label: 'Q31 [Personalisation, attribution, ROI measurement]',
+        q25Label: 'Q32 [Most under-leveraged marketing AI opportunity - open]',
+        q23Key: 'q23_cmo', q24Key: 'q24_cmo', q25Key: 'q25_cmo_text'
+      },
+      CPO: {
+        title: 'PEOPLE / HR FUNCTION',
+        q23Label: 'Q30 [AI across talent, workforce, EX, comp, case work]',
+        q24Label: 'Q31 [HR positioning to lead AI workforce transition]',
+        q25Label: 'Q32 [Most under-leveraged people-function AI opportunity - open]',
+        q23Key: 'q23_cpo', q24Key: 'q24_cpo', q25Key: 'q25_cpo_text'
+      },
+      LD: {
+        title: 'L&D / TALENT FUNCTION',
+        q23Label: 'Q30 [AI delivering measurable behaviour change]',
+        q24Label: 'Q31 [Personalised, scalable leadership development]',
+        q25Label: 'Q32 [Most under-leveraged L&D AI opportunity - open]',
+        q23Key: 'q23_ld', q24Key: 'q24_ld', q25Key: 'q25_ld_text'
+      },
+      COO: {
+        title: 'OPERATING MODEL / TRANSFORMATION',
+        q23Label: 'Q30 [AI redesigning core processes vs automating]',
+        q24Label: 'Q31 [Top team capability to deliver AI-enabled transformation]',
+        q25Label: 'Q32 [Most under-leveraged operating-model AI opportunity - open]',
+        q23Key: 'q23_coo', q24Key: 'q24_coo', q25Key: 'q25_coo_text'
+      }
+    };
+    const fnCfg = functionConfig[(role === 'CEO' && ceoLens) ? ceoLens : role];
+    if (fnCfg) {
+      const q25El = document.getElementById(fnCfg.q25Key);
+      const q25 = q25El ? (q25El.value.trim() || '[Not provided]') : '[Not provided]';
+      const sectionLabel = (role === 'CEO')
+        ? 'SECTION 9: ' + fnCfg.title + ' (CEO LENS)'
+        : 'SECTION 9: ' + fnCfg.title + ' (function-specific)';
+      body += '--- ' + sectionLabel + ' ---\n';
+      body += fnCfg.q23Label + ': ' + getLikertLabel(fnCfg.q23Key) + ' (' + (getLikertValue(fnCfg.q23Key) || 'N/A') + '/5)\n';
+      body += fnCfg.q24Label + ': ' + getLikertLabel(fnCfg.q24Key) + ' (' + (getLikertValue(fnCfg.q24Key) || 'N/A') + '/5)\n';
+      body += fnCfg.q25Label + ':\n' + q25 + '\n\n';
+    }
+
+    body += '==========================================================\n';
+    body += 'Katalyst Transform · Katalyst AI Fluency Questionnaire · Katalyst Transform\n';
+    body += 'amelia@katalysttransformglobal.info\n';
+    body += '==========================================================\n';
+
+    return { body, firstName, lastName, email, org, role, scores };
+  }
+
+  // ── Validation ──
+  function validateForm() {
+    let valid = true;
+
+    function validateField(id, errorId) {
+      const el = document.getElementById(id);
+      const parent = el ? el.closest('div[id]') || el.parentElement : null;
+      const err = errorId ? document.getElementById(errorId) : parent ? parent.querySelector('.error-msg') : null;
+      if (!el || !el.value.trim()) {
+        if (err) err.style.display = 'block';
+        if (el) el.style.borderColor = '#e53e3e';
+        valid = false;
+      } else {
+        if (err) err.style.display = 'none';
+        if (el) el.style.borderColor = '';
+      }
+    }
+
+    validateField('firstName');
+    validateField('lastName');
+
+    const emailEl = document.getElementById('email');
+    const emailErr = document.getElementById('emailField') ? document.getElementById('emailField').querySelector('.error-msg') : null;
+    if (!emailEl.value.trim() || !/\S+@\S+\.\S+/.test(emailEl.value)) {
+      if (emailErr) emailErr.style.display = 'block';
+      emailEl.style.borderColor = '#e53e3e';
+      valid = false;
+    } else {
+      if (emailErr) emailErr.style.display = 'none';
+      emailEl.style.borderColor = '';
+    }
+
+    const orgEl = document.getElementById('organisation');
+    const orgErr = document.getElementById('orgError');
+    if (!orgEl.value.trim()) {
+      if (orgErr) orgErr.style.display = 'block';
+      orgEl.style.borderColor = '#e53e3e';
+      valid = false;
+    } else {
+      if (orgErr) orgErr.style.display = 'none';
+      orgEl.style.borderColor = '';
+    }
+
+    const roleEl = document.getElementById('roleSelect');
+    const roleErr = document.getElementById('roleError');
+    if (!roleEl.value) {
+      if (roleErr) roleErr.style.display = 'block';
+      roleEl.style.borderColor = '#e53e3e';
+      valid = false;
+    } else {
+      if (roleErr) roleErr.style.display = 'none';
+      roleEl.style.borderColor = '';
+    }
+
+    return valid;
+  }
+
+  // ── Submit ──
+  function submitForm() {
+    if (!validateForm()) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      alert('Please complete the required fields (Name, Email, Organisation, and Role) before submitting.');
+      return;
+    }
+
+    const { body, firstName, lastName, role, scores } = buildEmailBody();
+    const subject = encodeURIComponent('Katalyst AI Fluency Questionnaire — ' + firstName + ' ' + lastName + ' — ' + role + ' — ' + scores.band);
+    const encodedBody = encodeURIComponent(body);
+
+    // Send to reporting programme (async, non-blocking)
+    sendToReportingProgramme();
+
+    // Open email client
+    const mailtoLink = 'mailto:' + SUBMISSION_EMAIL + '?subject=' + subject + '&body=' + encodedBody;
+    window.location.href = mailtoLink;
+  }
+
+  // ── Reporting Programme Integration ──
+  async function sendToReportingProgramme() {
+    if (!WEBHOOK_URL || WEBHOOK_URL === 'YOUR_WEBHOOK_URL_HERE') return;
+    try {
+      const payload = buildReportingPayload();
+      await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {
+      console.warn('Reporting programme send failed (non-blocking):', e);
+    }
+  }
+
+  function buildReportingPayload() {
+    const scores = calculateScores();
+    return {
+      tool: 'Katalyst AI Fluency Questionnaire',
+      campaign: '',
+      version: 'v6.1',
+      timestamp: new Date().toISOString(),
+      respondent: {
+        firstName: document.getElementById('firstName').value.trim(),
+        lastName: document.getElementById('lastName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        organisation: document.getElementById('organisation').value.trim(),
+        role: document.getElementById('roleSelect').value,
+        orgSize: document.getElementById('orgSize').value,
+        sector: document.getElementById('sector').value
+      },
+      overall: {
+        score: scores.totalScore,
+        maxScore: scores.totalAnswered * 5,
+        percentage: scores.overallAvg,
+        band: scores.band
+      },
+      sections: scores.sections,
+      likertResponses: {
+        q1: getLikertValue('q1'), q2: getLikertValue('q2'), q5: getLikertValue('q5'), q6: getLikertValue('q6'), q9: getLikertValue('q9'), q10: getLikertValue('q10'), q11: getLikertValue('q11'),
+        q13: getLikertValue('q13'), q14: getLikertValue('q14'),
+        q16: getLikertValue('q16'), q17: getLikertValue('q17'), q18: getLikertValue('q18'),
+        q20: getLikertValue('q20'), q21: getLikertValue('q21')
+      },
+      openResponses: {
+        q4_capacity_drain: document.getElementById('q4_text').value.trim(),
+        
+        q12_ai_gap: document.getElementById('q12_text').value.trim(),
+        q15_enablement_barriers: document.getElementById('q15_text').value.trim(),
+        q19_capability_gap_cost: document.getElementById('q19_text').value.trim(),
+        q22_90day_priorities: document.getElementById('q22_text').value.trim()
+      }
+    };
+  }
+</script>
+
+
+
+</body></html>
